@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: 0desparche
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/salud
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: 0desparche-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+
+databases:
+  - name: 0desparche-db
+    plan: free
+    databaseName: desparche
+    user: desparche

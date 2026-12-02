@@ -1,0 +1,288 @@
+.page {
+  padding-bottom: calc(var(--tabbar) + 48px);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--ink-2);
+  min-height: 40px;
+  margin-bottom: 8px;
+}
+
+.title {
+  font-size: clamp(2rem, 6vw, 2.75rem);
+}
+
+.progress {
+  margin-top: 8px;
+  font-weight: 800;
+  color: var(--red-strong);
+}
+
+.progress span {
+  color: var(--ink-2);
+  font-weight: 600;
+  margin-left: 6px;
+}
+
+.layout {
+  display: grid;
+  gap: 24px;
+  margin-top: 20px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.block {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 18px;
+  min-width: 0;
+}
+
+.block h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.25rem;
+  margin-bottom: 14px;
+}
+
+.num {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--yellow);
+  display: grid;
+  place-items: center;
+  font-size: 1rem;
+}
+
+.days {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 0 -18px;
+  padding: 2px 18px 4px;
+}
+
+.days::-webkit-scrollbar {
+  display: none;
+}
+
+.day {
+  flex: 0 0 74px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 4px;
+  border-radius: var(--r-md);
+  border: 1.5px solid var(--line-strong);
+  background: var(--card);
+  cursor: pointer;
+}
+
+.day span {
+  font-size: 0.8125rem;
+  color: var(--ink-3);
+  font-weight: 600;
+}
+
+.day strong {
+  font-size: 0.9375rem;
+}
+
+.day em {
+  font-style: normal;
+  font-size: 0.6875rem;
+  color: var(--ink-3);
+}
+
+.day:disabled {
+  background: var(--bg);
+  border-style: dashed;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.day:disabled strong {
+  color: var(--ink-3);
+}
+
+.times {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 8px;
+}
+
+.time {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 10px 14px;
+  border-radius: var(--r-md);
+  border: 1.5px solid var(--line-strong);
+  background: var(--card);
+  cursor: pointer;
+  text-align: left;
+}
+
+.time span {
+  font-size: 0.8125rem;
+  color: var(--ink-3);
+  font-weight: 600;
+}
+
+.time:disabled {
+  background: var(--bg);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.on,
+.on:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+.on span,
+.on em {
+  color: var(--yellow) !important;
+}
+
+.empty {
+  color: var(--ink-2);
+}
+
+.peopleRow {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.coupons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.coupon {
+  border: 1.5px dashed #d8a73a;
+  background: var(--yellow-soft);
+  border-radius: var(--r-md);
+  padding: 10px 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.summaryCard {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: var(--shadow-1);
+}
+
+.planRow {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.planRow div {
+  display: flex;
+  flex-direction: column;
+}
+
+.thumb {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--r-sm);
+  flex-shrink: 0;
+}
+
+.lines {
+  list-style: none;
+  padding: 14px 0;
+  margin: 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  gap: 10px;
+}
+
+.lines li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+
+.discount {
+  background: var(--yellow-soft);
+  padding: 8px 12px;
+  border-radius: var(--r-sm);
+  font-weight: 700;
+  font-size: 0.9375rem;
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.total strong {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+}
+
+.error {
+  background: var(--red-soft);
+  color: #8f1010;
+  padding: 10px 12px;
+  border-radius: var(--r-sm);
+  font-weight: 600;
+}
+
+.confirm {
+  min-height: 54px;
+  font-size: 1.0625rem;
+}
+
+.fine {
+  color: var(--ink-3);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+@media (min-width: 900px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) 360px;
+    align-items: start;
+  }
+
+  .summary {
+    position: sticky;
+    top: calc(var(--header) + 24px);
+  }
+}
