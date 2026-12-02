@@ -1,0 +1,46 @@
+.stage {
+  min-height: 132px;
+  display: grid;
+}
+
+.placeholder {
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-md);
+  background: var(--bg);
+  color: var(--ink-3);
+}
+
+.result {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 14px;
+  align-items: center;
+  padding: 10px;
+  border-radius: var(--r-md);
+  border: 2px solid var(--line);
+}
+
+.cover {
+  height: 112px;
+  border-radius: var(--r-sm);
+}
+
+.spinning {
+  opacity: 0.85;
+}
+
+.landed {
+  border-color: var(--ink);
+  animation: land 0.35s ease;
+}
+
+.go {
+  flex: 1 1 180px;
+}
+
+@keyframes land {
+  50% {
+    transform: scale(1.03);
+  }
+}

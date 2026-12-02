@@ -1,0 +1,57 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--bg);
+  border-radius: var(--r-pill);
+  padding: 4px;
+}
+
+.tabs button {
+  border: 0;
+  background: none;
+  min-height: 42px;
+  border-radius: var(--r-pill);
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--ink-2);
+}
+
+.tabs .on {
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: var(--shadow-1);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.formError {
+  background: var(--red-soft);
+  color: #8f1010;
+  padding: 12px 14px;
+  border-radius: var(--r-sm);
+  font-weight: 600;
+}
+
+.demo {
+  background: var(--yellow-soft);
+  border: 1.5px dashed #e0b44a;
+  border-radius: var(--r-md);
+  padding: 12px 14px;
+  text-align: left;
+  cursor: pointer;
+  font-size: 0.9375rem;
+}
+
+.demo:hover {
+  background: var(--yellow);
+}
