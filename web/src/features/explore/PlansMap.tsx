@@ -1,6 +1,7 @@
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
-import { MapContainer, Marker, Popup, TileLayer } from "react-leaflet";
+import { useEffect } from "react";
+import { MapContainer, Marker, Popup, TileLayer, useMap } from "react-leaflet";
 import { Link } from "react-router-dom";
 import { price } from "@/domain/format";
 import type { PlanCard } from "@/domain/types";
@@ -15,6 +16,16 @@ function pin(label: string) {
   });
 }
 
+function FitPins({ plans }: { plans: PlanCard[] }) {
+  const map = useMap();
+  useEffect(() => {
+    if (plans.length === 0) return;
+    const bounds = L.latLngBounds(plans.map((p) => [p.lat, p.lng] as [number, number]));
+    map.fitBounds(bounds, { padding: [48, 48], maxZoom: 15 });
+  }, [map, plans]);
+  return null;
+}
+
 export default function PlansMap({ plans }: { plans: PlanCard[] }) {
   return (
     <div className={styles.wrap}>
@@ -23,6 +34,7 @@ export default function PlansMap({ plans }: { plans: PlanCard[] }) {
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
           url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
         />
+        <FitPins plans={plans} />
         {plans.map((plan) => (
           <Marker key={plan.id} position={[plan.lat, plan.lng]} icon={pin(`$${Math.round(plan.final_price / 1000)} mil`)} title={plan.title}>
             <Popup>
