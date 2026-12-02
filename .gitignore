@@ -10,3 +10,4 @@ __pycache__/
 web/test-results/
 web/playwright-report/
 web/dev-dist/
+*.tsbuildinfo

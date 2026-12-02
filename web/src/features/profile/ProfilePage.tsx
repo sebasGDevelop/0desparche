@@ -220,6 +220,10 @@ export function ProfilePage() {
           Borrar mi cuenta
         </Button>
       </div>
+      <Link to="/aliado" className={styles.partnerLink}>
+        <Store size={18} aria-hidden />
+        ¿Tienes un negocio? Entra al panel de aliados
+      </Link>
 
       <Confirm
         open={erasing}

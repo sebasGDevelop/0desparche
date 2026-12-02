@@ -101,7 +101,7 @@ export function TodayPage() {
           </li>
           <li>
             <strong>Elige entre pocos</strong>
-            <span>De 3 a 5 opciones con fotos, precio final y reseñas verificadas.</span>
+            <span>De 3 a 5 opciones con precio final y reseñas verificadas.</span>
           </li>
           <li>
             <strong>Reserva y suma puntos</strong>
