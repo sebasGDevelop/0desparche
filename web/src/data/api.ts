@@ -4,10 +4,13 @@ import type {
   BookingInput,
   CheckinResult,
   LoginInput,
+  ManagedPlan,
   PartnerBooking,
   PartnerSummary,
   PlanCard,
   PlanDetail,
+  PlanInput,
+  PlanStatus,
   Recommendation,
   RecommendQuery,
   RegisterInput,
@@ -49,6 +52,10 @@ export interface Api {
   partnerSummary(): Promise<PartnerSummary>;
   checkin(code: string): Promise<CheckinResult>;
   noShow(code: string): Promise<PartnerBooking>;
+  myPlans(): Promise<ManagedPlan[]>;
+  savePlan(id: number | null, input: PlanInput): Promise<ManagedPlan>;
+  adminPlans(): Promise<ManagedPlan[]>;
+  setPlanStatus(id: number, status: PlanStatus): Promise<ManagedPlan>;
   track(kind: string, data?: Record<string, unknown>): Promise<void>;
 }
 

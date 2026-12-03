@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Camera, CheckCircle2, LogOut, ScanLine, Store, XCircle } from "lucide-react";
 import { useState, type FormEvent } from "react";
+import { Link } from "react-router-dom";
 import { keys } from "@/app/queries";
 import { useSession } from "@/app/session";
 import { useToast } from "@/app/toast";
@@ -10,6 +11,7 @@ import type { CheckinResult, PartnerBooking } from "@/domain/types";
 import { Button } from "@/ui/Button";
 import { Field } from "@/ui/Field";
 import { Empty, ErrorBox, Skeleton } from "@/ui/States";
+import { PartnerPlans } from "../manage/PartnerPlans";
 import { Scanner } from "./Scanner";
 import styles from "./PartnerPage.module.css";
 
@@ -67,6 +69,9 @@ function PartnerLogin() {
       >
         ¿Eres jurado? <strong>Usa el aliado de demo (taller Barro Vivo)</strong>
       </button>
+      <Link to="/admin" className={styles.adminLink}>
+        Entrar como equipo 0desparche
+      </Link>
     </main>
   );
 }
@@ -250,6 +255,8 @@ export function PartnerPage() {
               </ul>
             )}
           </section>
+
+          <PartnerPlans />
 
           <section className={styles.section} aria-labelledby="proximas">
             <h2 id="proximas">Próximas reservas</h2>

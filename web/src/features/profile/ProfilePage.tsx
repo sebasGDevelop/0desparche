@@ -57,6 +57,7 @@ export function ProfilePage() {
     );
 
   if (user.role === "partner") return <Navigate to="/aliado" replace />;
+  if (user.role === "admin") return <Navigate to="/admin" replace />;
 
   const points = rewards.data?.points ?? user.points;
   const catalog = rewards.data?.catalog ?? [];

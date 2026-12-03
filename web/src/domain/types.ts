@@ -80,7 +80,7 @@ export interface User {
   name: string;
   email: string;
   phone: string;
-  role: "user" | "partner";
+  role: "user" | "partner" | "admin";
   points: number;
   no_shows?: number;
   referral_code: string;
@@ -187,4 +187,35 @@ export interface CheckinResult {
   experience: string;
   points: number;
   commission: number;
+}
+
+export type PlanStatus = "publicado" | "pendiente" | "oculto";
+
+export interface PlanInput {
+  title: string;
+  tagline: string;
+  description: string;
+  category: string;
+  vibe: string;
+  effort: Effort;
+  companions: Companion[];
+  includes: string[];
+  price: number;
+  duration_min: number;
+  capacity: number;
+  min_people: number;
+  max_people: number;
+  times: string[];
+  weekdays: number[];
+  promo_percent: number;
+  promo_label: string;
+}
+
+export interface ManagedPlan extends PlanInput {
+  id: number;
+  slug: string;
+  status: PlanStatus;
+  place: string;
+  zone: string;
+  cover: string;
 }

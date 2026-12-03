@@ -52,7 +52,7 @@ class BookingService:
 
     def create(self, user: User, data: BookingIn) -> BookingOut:
         experience = self.experiences.by_id(data.experience_id)
-        if experience is None:
+        if experience is None or experience.status != "publicado":
             raise NotFound("Ese plan no existe o ya no está disponible")
         if not experience.min_people <= data.people <= experience.max_people:
             raise DomainError(f"Este plan es para {experience.min_people} a {experience.max_people} personas")

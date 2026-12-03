@@ -25,3 +25,9 @@ def camila(client):
 def laura(client):
     response = client.post("/api/auth/entrar", json={"email": "laura@barrovivo.co", "password": "aliado123"})
     return {"Authorization": f"Bearer {response.json()['token']}"}
+
+
+@pytest.fixture
+def admin(client):
+    response = client.post("/api/auth/entrar", json={"email": "admin@0desparche.co", "password": "admin123"})
+    return {"Authorization": f"Bearer {response.json()['token']}"}

@@ -85,7 +85,7 @@ Licencias: código bajo MIT; objetos 3D y mascota propios, hechos con Three.js, 
 
 Demo: https://sebasgdevelop.github.io/0desparche/
 
-Quedaron construidas todas las historias del usuario (H1 a H16) y las del aliado A1 a A4. En vez de fotos, cada plan tiene su propio objeto 3D.
+Quedaron construidas todas las historias del usuario (H1 a H16) y todas las del aliado (A1 a A6). En vez de fotos, cada plan tiene su propio objeto 3D.
 
 También quedaron estas, que salen de la descripción del negocio y del Data Strategy Canvas:
 
@@ -93,8 +93,6 @@ También quedaron estas, que salen de la descripción del negocio y del Data Str
 - Ver y filtrar por esfuerzo físico (suave, moderado o exigente).
 - El aliado marca "No llegó": el cliente pierde 20 puntos y con 3 inasistencias ya no cancela gratis.
 - La recomendación aprende de lo que reservas y de los planes que abres.
-
-Quedan para después:
-
-- A5: el aliado edita cupos, horarios y precio desde el panel. Hoy se cambian en los datos semilla.
-- A6: el aliado publica promos. Hoy las promos vienen en los datos semilla y ya se muestran en las tarjetas.
+- Comparar dos planes lado a lado desde el detalle del plan.
+- A5 y A6: el aliado crea y edita sus planes (cupos, horarios, precio y promos) desde su panel.
+- El equipo de 0desparche revisa el catálogo en `#/admin`: publica los planes nuevos y oculta los que no cumplen.

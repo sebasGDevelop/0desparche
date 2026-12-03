@@ -243,3 +243,12 @@
   flex-wrap: wrap;
   justify-content: flex-end;
 }
+
+.adminLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 8px;
+  font-weight: 700;
+  color: var(--ink-2);
+}

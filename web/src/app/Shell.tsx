@@ -40,12 +40,12 @@ export function Shell({ children }: { children: ReactNode }) {
               <CircleHelp size={22} aria-hidden />
             </Link>
             {user ? (
-              <Link to={user.role === "partner" ? "/aliado" : "/perfil"} className={styles.me}>
-                {user.role !== "partner" && <span className={styles.points}>{user.points} pts</span>}
+              <Link to={user.role === "partner" ? "/aliado" : user.role === "admin" ? "/admin" : "/perfil"} className={styles.me}>
+                {user.role === "user" && <span className={styles.points}>{user.points} pts</span>}
                 <span className={styles.avatar} aria-hidden>
                   {user.name.charAt(0)}
                 </span>
-                <span className="sr-only">{user.role === "partner" ? "Panel del aliado" : "Mi perfil"}</span>
+                <span className="sr-only">{user.role === "partner" ? "Panel del aliado" : user.role === "admin" ? "Catálogo" : "Mi perfil"}</span>
               </Link>
             ) : (
               <Link to="/entrar?modo=entrar" className={styles.signin}>

@@ -14,6 +14,7 @@ DATA = Path(__file__).with_name("plans.json")
 
 DEMO_USER = {"name": "Camila Torres", "email": "camila@0desparche.co", "password": "desparche123"}
 DEMO_PARTNER = {"name": "Laura Méndez", "email": "laura@barrovivo.co", "password": "aliado123"}
+DEMO_ADMIN = {"name": "Equipo 0desparche", "email": "admin@0desparche.co", "password": "admin123"}
 
 
 def load() -> dict:
@@ -95,6 +96,7 @@ def seed(db: Session) -> bool:
         establishment_id=places["barro-vivo"].id,
     )
     del laura
+    make_user(db, DEMO_ADMIN["name"], DEMO_ADMIN["email"], DEMO_ADMIN["password"], "EQUIPO", role="admin")
 
     reviewers: dict[str, User] = {}
     for index, (slug, rating, author, comment) in enumerate(data["reviews"]):
