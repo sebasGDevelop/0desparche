@@ -128,6 +128,16 @@
   }
 }
 
+@keyframes bob {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -8px;
+  }
+}
+
 @media (min-width: 900px) {
   .heroInner {
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
