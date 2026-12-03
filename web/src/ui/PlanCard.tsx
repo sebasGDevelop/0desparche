@@ -16,7 +16,7 @@ interface Props {
 export function PlanCard({ plan, wide, rank }: Props) {
   return (
     <article className={[styles.card, wide && styles.wide].filter(Boolean).join(" ")}>
-      <Cover cover={plan.cover} category={plan.category} photo={plan.photo} className={styles.cover} />
+      <Cover cover={plan.cover} category={plan.category} slug={plan.slug} photo={plan.photo} className={styles.cover} pop={!wide} />
       <div className={styles.badges}>
         {rank === 1 && <span className={`${styles.badge} ${styles.promo}`}>Tu mejor match</span>}
         {!wide && <span className={styles.badge}>{plan.category}</span>}

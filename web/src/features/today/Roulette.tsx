@@ -55,7 +55,7 @@ export function Roulette({ open, answers, onClose }: Props) {
       <div className={styles.stage} aria-live="polite">
         {current ? (
           <div className={`${styles.result} ${spinning ? styles.spinning : styles.landed}`}>
-            <Cover cover={current.cover} category={current.category} className={styles.cover} />
+            <Cover cover={current.cover} category={current.category} slug={current.slug} className={styles.cover} />
             <div>
               <h3>{current.title}</h3>
               <p className="muted">

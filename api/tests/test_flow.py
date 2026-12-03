@@ -1,9 +1,11 @@
-from datetime import date, timedelta
+from datetime import timedelta
+
+from app.core import clock
 
 
 def next_open_day(client, slug):
     for offset in range(2, 14):
-        day = (date.today() + timedelta(days=offset)).isoformat()
+        day = (clock.today() + timedelta(days=offset)).isoformat()
         body = client.get(f"/api/planes/{slug}/disponibilidad?dia={day}").json()
         if body["open"]:
             return day, body["slots"][0]["time"]
@@ -65,7 +67,7 @@ def test_people_limits_are_enforced(client, camila):
 
 def test_partner_checkin_awards_points_and_commission(client, camila, laura):
     bookings = client.get("/api/reservas", headers=camila).json()
-    today = next(b for b in bookings if b["day"] == date.today().isoformat() and b["status"] == "confirmada")
+    today = next(b for b in bookings if b["day"] == clock.today().isoformat() and b["status"] == "confirmada")
     points_before = client.get("/api/yo", headers=camila).json()["points"]
     pending_before = client.get("/api/aliado/resumen", headers=laura).json()["commission_pending"]
     result = client.post("/api/aliado/asistencia", headers=laura, json={"code": today["code"]})

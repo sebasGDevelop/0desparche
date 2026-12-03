@@ -203,7 +203,7 @@ export function BookingPage() {
         <aside className={styles.summary} aria-label="Resumen de tu reserva">
           <div className={styles.summaryCard}>
             <div className={styles.planRow}>
-              <Cover cover={plan.cover} category={plan.category} photo={plan.photo} className={styles.thumb} />
+              <Cover cover={plan.cover} category={plan.category} slug={plan.slug} photo={plan.photo} className={styles.thumb} />
               <div>
                 <strong>{plan.title}</strong>
                 <span className="muted">{plan.place}</span>

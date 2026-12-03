@@ -85,7 +85,7 @@ export function TripsPage() {
       <ul className={styles.list}>
         {list.map((b) => (
           <li key={b.code} className={styles.item}>
-            <Cover cover={b.experience.cover} category={b.experience.category} photo={b.experience.photo} className={styles.thumb} />
+            <Cover cover={b.experience.cover} category={b.experience.category} slug={b.experience.slug} photo={b.experience.photo} className={styles.thumb} />
             <div className={styles.body}>
               <div className={styles.row}>
                 <Link to={`/plan/${b.experience.slug}`} className={styles.name}>
