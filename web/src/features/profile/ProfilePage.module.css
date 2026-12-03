@@ -216,8 +216,8 @@
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
-  margin-top: 36px;
-  padding-top: 20px;
+  margin-top: 18px;
+  padding-top: 14px;
   border-top: 1px solid var(--line);
 }
 
@@ -228,4 +228,29 @@
   justify-content: center;
   margin-top: 22px;
   font-weight: 700;
+}
+
+.stack {
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.dHead {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 1.0625rem;
+}
+
+.badge {
+  min-width: 24px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: var(--r-pill);
+  background: var(--yellow);
+  font-size: 0.8125rem;
+  display: inline-grid;
+  place-items: center;
 }

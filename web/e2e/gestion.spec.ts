@@ -14,6 +14,7 @@ test("el aliado crea un plan, el equipo lo publica y aparece en el catálogo", a
   await page.goto("/#/aliado");
   await page.getByText("Usa el aliado de demo").click();
   await page.getByRole("button", { name: "Entrar al panel" }).click();
+  await page.getByRole("button", { name: /Tus planes/ }).click();
   await page.getByRole("button", { name: "Nuevo plan" }).click();
   await page.getByLabel("Nombre del plan").fill("Pintura de tazas");
   await page.getByRole("button", { name: "Enviar a revisión" }).click();

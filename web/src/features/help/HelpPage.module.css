@@ -66,3 +66,30 @@
   gap: 6px;
   color: var(--ink-2);
 }
+
+.faq {
+  margin-top: 20px;
+}
+
+.faq ul {
+  margin: 0;
+  padding: 0 0 16px 20px;
+  color: var(--ink-2);
+  display: grid;
+  gap: 4px;
+}
+
+.faq details > button {
+  margin-bottom: 16px;
+}
+
+.faq details[open] > :not(summary) {
+  animation: drop 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
