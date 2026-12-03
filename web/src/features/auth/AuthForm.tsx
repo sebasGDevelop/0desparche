@@ -60,6 +60,8 @@ export function AuthForm({ onDone, initial = "registro" }: Props) {
     }
   }
 
+  const [showReferral, setShowReferral] = useState(false);
+
   function useDemo() {
     setMode("entrar");
     setErrors({});
@@ -68,6 +70,9 @@ export function AuthForm({ onDone, initial = "registro" }: Props) {
 
   return (
     <div className={styles.wrap}>
+      <button className={styles.demo} onClick={useDemo} type="button">
+        <strong>Usa la cuenta de demo</strong>
+      </button>
       <div className={styles.tabs} role="tablist" aria-label="Tipo de acceso">
         <button role="tab" aria-selected={mode === "registro"} className={mode === "registro" ? styles.on : ""} onClick={() => { setMode("registro"); setErrors({}); }}>
           Crear cuenta
@@ -77,7 +82,7 @@ export function AuthForm({ onDone, initial = "registro" }: Props) {
         </button>
       </div>
       <form onSubmit={submit} className={styles.form} noValidate>
-        {mode === "registro" && <Field label="Nombre" autoComplete="name" value={values.name} onChange={(e) => set("name")(e.target.value)} error={errors.name} placeholder="Camila Torres" />}
+        {mode === "registro" && <Field label="Nombre" autoComplete="name" value={values.name} onChange={(e) => set("name")(e.target.value)} error={errors.name} />}
         <Field label="Correo" type="email" autoComplete="email" inputMode="email" value={values.email} onChange={(e) => set("email")(e.target.value)} error={errors.email} placeholder="tucorreo@ejemplo.com" />
         {mode === "registro" && (
           <Field label="Celular" type="tel" autoComplete="tel" inputMode="tel" value={values.phone} onChange={(e) => set("phone")(e.target.value)} error={errors.phone} placeholder="300 123 4567" hint="Para confirmarte la reserva por WhatsApp" />
@@ -93,10 +98,16 @@ export function AuthForm({ onDone, initial = "registro" }: Props) {
         />
         {mode === "registro" && (
           <>
-            <Field label="Código de invitación (opcional)" value={values.referral} onChange={(e) => set("referral")(e.target.value.toUpperCase())} hint="Si un amigo te invitó, ambos ganan 50 puntos" />
+            {showReferral || values.referral ? (
+              <Field label="Código de un amigo" autoFocus value={values.referral} onChange={(e) => set("referral")(e.target.value.toUpperCase())} hint="Si un amigo te invitó, ambos ganan 50 puntos" />
+            ) : (
+              <button type="button" className={styles.linkish} onClick={() => setShowReferral(true)}>
+                Tengo código de un amigo
+              </button>
+            )}
             <CheckField checked={values.consent} onChange={set("consent")} error={errors.consent}>
-              Autorizo el tratamiento de mis datos para reservar y recibir recomendaciones, según la Ley 1581 de 2012.{" "}
-              <Link to="/ayuda#privacidad" target="_blank">Ver cómo usamos tus datos</Link>
+              Acepto el <Link to="/ayuda#privacidad" target="_blank">uso de mis datos</Link>
+              <span className="sr-only"> para reservar y recibir recomendaciones, según la Ley 1581 de 2012</span>
             </CheckField>
           </>
         )}
@@ -109,9 +120,6 @@ export function AuthForm({ onDone, initial = "registro" }: Props) {
           {mode === "registro" ? "Crear cuenta y seguir" : "Entrar"}
         </Button>
       </form>
-      <button className={styles.demo} onClick={useDemo} type="button">
-        ¿Eres jurado o solo quieres probar? <strong>Usa la cuenta de demo</strong>
-      </button>
     </div>
   );
 }

@@ -160,9 +160,6 @@ export function PlanPage() {
 
           <section className={styles.section} id="resenas">
             <h2>Reseñas verificadas</h2>
-            <p className="muted" style={{ marginTop: 4 }}>
-              Solo puede opinar quien asistió con su QR.
-            </p>
             {plan.reviews.length === 0 ? (
               <p style={{ marginTop: 12 }}>Todavía no hay reseñas. ¡Sé la primera persona en contarlo!</p>
             ) : (

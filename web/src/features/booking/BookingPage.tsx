@@ -178,8 +178,8 @@ export function BookingPage() {
             </h2>
             <div className={styles.peopleRow}>
               <Stepper value={people} min={plan.min_people} max={plan.max_people} onChange={setPeople} label="Número de personas" />
-              <span className="muted">
-                De {plan.min_people} a {plan.max_people} en este plan
+              <span className="sr-only">
+                De {plan.min_people} a {plan.max_people} personas
               </span>
             </div>
           </section>

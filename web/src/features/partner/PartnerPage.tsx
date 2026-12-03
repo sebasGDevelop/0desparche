@@ -46,9 +46,6 @@ function PartnerLogin() {
         <Store size={18} aria-hidden /> Para aliados
       </span>
       <h1 style={{ fontSize: "2.25rem", margin: "8px 0" }}>Pagas solo cuando llega un cliente</h1>
-      <p className="muted" style={{ marginBottom: 22 }}>
-        Registra la llegada de tus clientes con su QR y mira cuánto te ha traído 0desparche.
-      </p>
       <form onSubmit={submit} className={styles.loginForm} noValidate>
         <Field label="Correo del negocio" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
         <Field label="Contraseña" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
@@ -186,7 +183,6 @@ export function PartnerPage() {
             <h2 id="registrar">
               <ScanLine size={24} aria-hidden /> Registrar llegada
             </h2>
-            <p className="muted">Escanea el QR del cliente o escribe el código que aparece debajo.</p>
             <form onSubmit={submit} className={styles.checkinForm}>
               <Field label="Código de reserva" value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} placeholder="Ej: K7M2QX" autoCapitalize="characters" maxLength={10} />
               <div className={styles.checkinButtons}>
