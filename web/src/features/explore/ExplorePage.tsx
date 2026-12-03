@@ -52,9 +52,6 @@ export function ExplorePage() {
   return (
     <main className="page">
       <h1 className={styles.title}>Explora Bogotá</h1>
-      <p className="muted" style={{ marginTop: 6 }}>
-        Todos los planes con precio final, sin sorpresas al llegar.
-      </p>
 
       <div className={styles.searchRow}>
         <label className={styles.search}>

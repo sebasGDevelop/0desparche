@@ -28,7 +28,7 @@ export const Field = forwardRef<HTMLInputElement, Props>(function Field({ label,
           {error}
         </span>
       ) : hint ? (
-        <span id={`${id}-hint`} className={styles.hint}>
+        <span id={`${id}-hint`} className="sr-only">
           {hint}
         </span>
       ) : null}

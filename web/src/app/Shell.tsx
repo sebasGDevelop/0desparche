@@ -2,7 +2,6 @@ import { CircleHelp, Compass, Sparkles, Ticket, UserRound } from "lucide-react";
 import type { ReactNode } from "react";
 import { Link, NavLink } from "react-router-dom";
 import logo from "@/assets/logo.png";
-import { api } from "@/data";
 import { AuthSheet } from "@/features/auth/AuthSheet";
 import { useSession } from "./session";
 import styles from "./Shell.module.css";
@@ -37,7 +36,6 @@ export function Shell({ children }: { children: ReactNode }) {
             </NavLink>
           </nav>
           <div className={styles.right}>
-            {api.mode === "local" && <span className={styles.demo}>Demo</span>}
             <Link to="/ayuda" className={styles.help} aria-label="Ayuda">
               <CircleHelp size={22} aria-hidden />
             </Link>

@@ -59,7 +59,7 @@ export function ConfirmationPage() {
             </span>
           </span>
           <h1>¡Plan reservado!</h1>
-          <p className="muted">Muestra este QR al llegar. También lo tienes guardado en Mis planes.</p>
+          <p className="muted">Muestra este QR al llegar.</p>
         </header>
       ) : (
         <header className={styles.head}>

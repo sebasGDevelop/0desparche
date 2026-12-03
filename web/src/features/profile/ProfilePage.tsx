@@ -47,10 +47,7 @@ export function ProfilePage() {
   if (!user)
     return (
       <main className="page" style={{ maxWidth: 520 }}>
-        <h1 style={{ fontSize: "2.25rem", marginBottom: 8 }}>Tu perfil</h1>
-        <p className="muted" style={{ marginBottom: 24 }}>
-          Entra para ver tus puntos, favoritos y cupones.
-        </p>
+        <h1 style={{ fontSize: "2.25rem", marginBottom: 20 }}>Tu perfil</h1>
         <AuthForm />
         <Link to="/aliado" className={styles.partnerLink}>
           <Store size={18} aria-hidden />
@@ -133,7 +130,6 @@ export function ProfilePage() {
         <div className={styles.bar} role="progressbar" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100} aria-label="Progreso al siguiente beneficio">
           <span style={{ width: `${progress}%` }} />
         </div>
-        <p className={styles.how}>Ganas 40 pts cada vez que asistes a un plan y 50 pts por cada amigo que invites.</p>
       </section>
 
       <section className={styles.section} aria-labelledby="beneficios">
@@ -169,7 +165,7 @@ export function ProfilePage() {
       <section className={styles.section} aria-labelledby="invita">
         <h2 id="invita">Invita a tu parche</h2>
         <div className={styles.invite}>
-          <p>Comparte tu código. Cuando tu amigo cree su cuenta, los dos ganan 50 puntos.</p>
+          <p>Los dos ganan 50 pts.</p>
           <div className={styles.codeRow}>
             <span className={styles.code}>{user.referral_code}</span>
             <Button small variant="secondary" icon={<Copy size={16} aria-hidden />} onClick={() => navigator.clipboard?.writeText(user.referral_code).then(() => toast.show("Código copiado"))}>
@@ -199,9 +195,6 @@ export function ProfilePage() {
 
       <section className={styles.section} aria-labelledby="privacidad">
         <h2 id="privacidad">Tus datos</h2>
-        <p className="muted" style={{ margin: "6px 0 12px" }}>
-          Según la Ley 1581 de 2012 puedes ver, descargar o borrar tus datos cuando quieras.
-        </p>
         <div className={styles.dataActions}>
           <Button variant="secondary" small icon={<Download size={16} aria-hidden />} onClick={download}>
             Descargar mis datos

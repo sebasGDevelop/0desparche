@@ -57,7 +57,6 @@ export function TodayPage() {
             <h1 id="titulo-hoy" className={styles.title}>
               ¿Qué hacemos <span className={styles.mark}>hoy</span>?
             </h1>
-            <p className={styles.lead}>Responde 3 cosas y te damos planes en Bogotá listos para reservar, con precio final y reseñas reales.</p>
 
             <div className={styles.formWrap}>
               <img className={styles.peek} src={MASCOT} alt="" aria-hidden width={120} height={150} />
@@ -81,9 +80,6 @@ export function TodayPage() {
                 </div>
               </form>
             </div>
-            <p className={styles.alt}>
-              ¿Prefieres mirar todo? <Link to="/explorar">Explora los planes</Link>
-            </p>
           </div>
 
           <aside className={styles.show} aria-label="Algunos planes">
@@ -99,23 +95,6 @@ export function TodayPage() {
         </div>
       </section>
 
-      <section className={`page ${styles.how}`} aria-labelledby="como-funciona">
-        <h2 id="como-funciona">Así de fácil</h2>
-        <ol className={styles.steps}>
-          <li>
-            <strong>Cuéntanos tu plan</strong>
-            <span>Cuándo, con quién y cuánto quieres gastar.</span>
-          </li>
-          <li>
-            <strong>Elige entre pocos</strong>
-            <span>De 3 a 5 opciones con precio final y reseñas verificadas.</span>
-          </li>
-          <li>
-            <strong>Reserva y suma puntos</strong>
-            <span>Muestra tu QR al llegar y gana puntos para tu próximo plan.</span>
-          </li>
-        </ol>
-      </section>
 
       <Roulette open={roulette} answers={answers} onClose={() => setRoulette(false)} />
     </main>

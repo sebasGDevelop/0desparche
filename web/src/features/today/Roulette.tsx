@@ -51,7 +51,6 @@ export function Roulette({ open, answers, onClose }: Props) {
 
   return (
     <Sheet open={open} title="La Ruleta del Desparche" onClose={onClose}>
-      <p className="muted">Gira entre los planes que van con lo que respondiste.</p>
       <div className={styles.stage} aria-live="polite">
         {current ? (
           <div className={`${styles.result} ${spinning ? styles.spinning : styles.landed}`}>
