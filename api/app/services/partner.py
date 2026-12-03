@@ -8,6 +8,9 @@ from app.schemas.booking import CheckinOut
 from app.schemas.partner import PartnerBooking, PartnerSummary
 from app.services.errors import Conflict, Forbidden, NotFound
 
+NO_SHOW_PENALTY = 20
+NO_SHOW_LIMIT = 3
+
 
 def row(booking: Booking) -> PartnerBooking:
     return PartnerBooking(
@@ -82,3 +85,20 @@ class PartnerService:
             points=points,
             commission=amount,
         )
+
+    def no_show(self, user: User, code: str) -> PartnerBooking:
+        place = self.establishment(user)
+        booking = self.repo.by_code(code.strip())
+        if booking is None or booking.experience.establishment_id != place.id:
+            raise NotFound("Ese código no corresponde a una reserva de tu negocio")
+        if booking.status != "confirmada":
+            raise Conflict("Solo puedes marcar reservas confirmadas")
+        if booking.day > clock.today():
+            raise Conflict("Esta reserva todavía no ha pasado")
+        booking.status = "no_asistio"
+        guest = booking.user
+        guest.points = max(0, guest.points - NO_SHOW_PENALTY)
+        guest.no_shows += 1
+        self.db.add(Interaction(user_id=guest.id, kind="inasistencia", data={"codigo": booking.code}))
+        self.db.commit()
+        return row(booking)

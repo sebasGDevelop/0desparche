@@ -1,5 +1,5 @@
 import seed from "@seed";
-import type { Companion, PlanDetail } from "@/domain/types";
+import type { Companion, Effort, PlanDetail } from "@/domain/types";
 
 export interface Place {
   id: number;
@@ -21,6 +21,7 @@ export interface Experience {
   description: string;
   category: string;
   vibe: string;
+  effort: Effort;
   companions: Companion[];
   includes: string[];
   price: number;
@@ -53,7 +54,7 @@ seed.establishments.forEach((item, index) => {
   };
   PLACES.push(place);
   item.experiences.forEach((exp) => {
-    EXPERIENCES.push({ ...exp, companions: exp.companions as Companion[], id: EXPERIENCES.length + 1, place });
+    EXPERIENCES.push({ ...exp, companions: exp.companions as Companion[], effort: exp.effort as Effort, id: EXPERIENCES.length + 1, place });
   });
 });
 

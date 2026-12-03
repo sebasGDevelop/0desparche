@@ -5,6 +5,7 @@ import type {
   BookingInput,
   BookingStatus,
   CheckinResult,
+  PartnerBooking,
   PartnerSummary,
   PlanCard,
   PlanDetail,
@@ -76,7 +77,15 @@ interface Db {
   events: { user_id: number | null; kind: string; data: unknown; at: string }[];
 }
 
-const KEY = "0desparche:demo:v1";
+const KEY = "0desparche:demo:v2";
+const NO_SHOW_PENALTY = 20;
+const NO_SHOW_LIMIT = 3;
+const ZONES: Record<string, string[]> = {
+  chapinero: ["Chapinero", "Chapinero Alto", "Zona G"],
+  teusaquillo: ["Teusaquillo"],
+  centro: ["La Candelaria"],
+  usaquen: ["Usaquén"],
+};
 const CANCEL_HOURS = 24;
 const POINTS_PER_VISIT = 40;
 const REFERRAL_POINTS = 50;
@@ -264,6 +273,7 @@ export function localApi(): Api {
       tagline: exp.tagline,
       category: exp.category,
       vibe: exp.vibe,
+      effort: exp.effort,
       companions: exp.companions,
       price: exp.price,
       final_price: finalPrice(exp),
@@ -318,6 +328,7 @@ export function localApi(): Api {
       phone: user.phone,
       role: user.role,
       points: user.points,
+      no_shows: user.no_shows ?? 0,
       referral_code: user.referral_code,
       establishment_id: user.establishment_id,
     };
@@ -335,7 +346,7 @@ export function localApi(): Api {
       unit_price: b.unit_price,
       total: b.total,
       status: b.status,
-      can_cancel: b.status === "confirmada" && startsInHours(b.day, b.time) > CANCEL_HOURS,
+      can_cancel: b.status === "confirmada" && (db.users.find((u) => u.id === b.user_id)?.no_shows ?? 0) < NO_SHOW_LIMIT && startsInHours(b.day, b.time) > CANCEL_HOURS,
       can_review: b.status === "asistida" && !reviewed,
       experience: card(db, exp),
     };
@@ -358,6 +369,26 @@ export function localApi(): Api {
         .reverse()
         .map(({ code: c, title, percent, used }) => ({ code: c, title, percent, used })),
     };
+  }
+
+  function affinity(db: Db): Record<string, number> {
+    const token = getToken();
+    const id = token?.startsWith("local:") ? Number(token.slice(6)) : NaN;
+    const likes: Record<string, number> = {};
+    const add = (category: string | undefined, value: number) => {
+      if (category) likes[category] = Math.min(1, (likes[category] ?? 0) + value);
+    };
+    db.bookings
+      .filter((b) => b.user_id === id && b.status !== "cancelada")
+      .forEach((b) => add(EXPERIENCES.find((e) => e.id === b.experience_id)?.category, 0.3));
+    db.events
+      .filter((ev) => ev.user_id === id && ev.kind === "vista_plan")
+      .slice(-60)
+      .forEach((ev) => {
+        const slug = (ev.data as { plan?: string }).plan;
+        add(EXPERIENCES.find((e) => e.slug === slug)?.category, 0.1);
+      });
+    return likes;
   }
 
   function session(user: LUser): Session {
@@ -392,9 +423,12 @@ export function localApi(): Api {
         if (strict && q.con !== "cualquiera" && !e.companions.includes(q.con)) return false;
         return true;
       };
+      const likes = affinity(db);
+      const zone = ZONES[q.donde ?? "cualquiera"];
       const score = (e: Experience) => {
         const [r, c] = ratings(db, e.id);
-        return (r || 4) + Math.min(c, 5) * 0.05 + (e.promo_percent ? 0.3 : 0);
+        const near = zone && zone.includes(e.place.zone) ? 1.2 : 0;
+        return (r || 4) + Math.min(c, 5) * 0.05 + (e.promo_percent ? 0.3 : 0) + near + (likes[e.category] ?? 0);
       };
       let relaxed = false;
       let note = "";
@@ -549,8 +583,9 @@ export function localApi(): Api {
     },
 
     async cancel(codeValue) {
-      const [db, , booking] = await owned(codeValue);
+      const [db, user, booking] = await owned(codeValue);
       if (booking.status !== "confirmada") fail("Esta reserva ya no se puede cancelar", 409);
+      if ((user.no_shows ?? 0) >= NO_SHOW_LIMIT) fail(`Por ${NO_SHOW_LIMIT} inasistencias ya no puedes cancelar gratis`, 409);
       if (startsInHours(booking.day, booking.time) <= CANCEL_HOURS) {
         fail(`Solo puedes cancelar gratis hasta ${CANCEL_HOURS} horas antes del plan`, 409);
       }
@@ -692,6 +727,33 @@ export function localApi(): Api {
         guest.points += POINTS_PER_VISIT;
         db.commissions.push({ establishment_id: place.id, booking_id: booking.id, amount, status: "pendiente" });
         return { code: booking.code, guest: guest.name, people: booking.people, experience: exp.title, points: POINTS_PER_VISIT, commission: amount };
+      });
+    },
+
+    async noShow(value): Promise<PartnerBooking> {
+      const user = await currentUser();
+      if (user.role !== "partner" || !user.establishment_id) fail("Esta sección es solo para aliados", 403);
+      return mutate((db) => {
+        const place = PLACES.find((p) => p.id === user.establishment_id)!;
+        const booking = db.bookings.find((b) => b.code === value.trim().toUpperCase());
+        const exp = booking ? EXPERIENCES.find((e) => e.id === booking.experience_id) : undefined;
+        if (!booking || !exp || exp.place.id !== place.id) fail("Ese código no corresponde a una reserva de tu negocio", 404);
+        if (booking.status !== "confirmada") fail("Solo puedes marcar reservas confirmadas", 409);
+        if (booking.day > today()) fail("Esta reserva todavía no ha pasado", 409);
+        const guest = db.users.find((u) => u.id === booking.user_id)!;
+        booking.status = "no_asistio";
+        guest.points = Math.max(0, guest.points - NO_SHOW_PENALTY);
+        guest.no_shows = (guest.no_shows ?? 0) + 1;
+        return {
+          code: booking.code,
+          guest: guest.name,
+          experience: exp.title,
+          day: booking.day,
+          time: booking.time,
+          people: booking.people,
+          total: booking.total,
+          status: booking.status,
+        };
       });
     },
 

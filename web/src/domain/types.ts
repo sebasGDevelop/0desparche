@@ -2,6 +2,8 @@ export type Companion = "solo" | "pareja" | "parche" | "familia";
 export type When = "hoy" | "finde" | "semana";
 export type Budget = "30" | "60" | "100" | "libre";
 export type CompanyChoice = Companion | "cualquiera";
+export type Where = "cualquiera" | "chapinero" | "teusaquillo" | "centro" | "usaquen";
+export type Effort = "bajo" | "medio" | "alto";
 
 export interface PlanCard {
   id: number;
@@ -10,6 +12,7 @@ export interface PlanCard {
   tagline: string;
   category: string;
   vibe: string;
+  effort: Effort;
   companions: Companion[];
   price: number;
   final_price: number;
@@ -69,6 +72,7 @@ export interface RecommendQuery {
   cuando: When;
   con: CompanyChoice;
   presupuesto: Budget;
+  donde?: Where;
 }
 
 export interface User {
@@ -78,6 +82,7 @@ export interface User {
   phone: string;
   role: "user" | "partner";
   points: number;
+  no_shows?: number;
   referral_code: string;
   establishment_id: number | null;
 }
@@ -101,7 +106,7 @@ export interface LoginInput {
   password: string;
 }
 
-export type BookingStatus = "confirmada" | "asistida" | "cancelada";
+export type BookingStatus = "confirmada" | "asistida" | "cancelada" | "no_asistio";
 
 export interface Booking {
   id: number;

@@ -16,7 +16,7 @@ import { Empty, ErrorBox, Skeleton } from "@/ui/States";
 import { ReviewSheet } from "./ReviewSheet";
 import styles from "./TripsPage.module.css";
 
-const STATUS: Record<string, string> = { confirmada: "Confirmada", asistida: "Asististe", cancelada: "Cancelada" };
+const STATUS: Record<string, string> = { confirmada: "Confirmada", asistida: "Asististe", cancelada: "Cancelada", no_asistio: "No llegaste" };
 
 export function TripsPage() {
   const { user, askAuth, refresh } = useSession();

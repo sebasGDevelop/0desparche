@@ -12,6 +12,7 @@ from app.repositories.experiences import ExperienceRepository
 from app.schemas.booking import BookingIn, BookingOut, ReviewIn
 from app.services.catalog import CatalogService, final_price
 from app.services.errors import Conflict, DomainError, Forbidden, NotFound
+from app.services.partner import NO_SHOW_LIMIT
 
 
 class BookingService:
@@ -22,7 +23,7 @@ class BookingService:
         self.catalog = CatalogService(db)
 
     def can_cancel(self, booking: Booking) -> bool:
-        if booking.status != "confirmada":
+        if booking.status != "confirmada" or booking.user.no_shows >= NO_SHOW_LIMIT:
             return False
         limit = clock.starts_at(booking.day, booking.time) - timedelta(hours=get_settings().cancel_hours)
         return clock.now() < limit
@@ -112,6 +113,8 @@ class BookingService:
         booking = self.owned(user, code)
         if booking.status != "confirmada":
             raise Conflict("Esta reserva ya no se puede cancelar")
+        if user.no_shows >= NO_SHOW_LIMIT:
+            raise Conflict(f"Por {NO_SHOW_LIMIT} inasistencias ya no puedes cancelar gratis")
         if not self.can_cancel(booking):
             raise Conflict(f"Solo puedes cancelar gratis hasta {get_settings().cancel_hours} horas antes del plan")
         booking.status = "cancelada"

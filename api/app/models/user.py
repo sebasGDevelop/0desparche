@@ -17,6 +17,7 @@ class User(Base):
     role: Mapped[str] = mapped_column(String(20), default="user")
     establishment_id: Mapped[int | None] = mapped_column(ForeignKey("establecimientos.id"), nullable=True)
     points: Mapped[int] = mapped_column(Integer, default=0)
+    no_shows: Mapped[int] = mapped_column(Integer, default=0)
     referral_code: Mapped[str] = mapped_column(String(12), unique=True)
     referred_by: Mapped[str | None] = mapped_column(String(12), nullable=True)
     consent_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))

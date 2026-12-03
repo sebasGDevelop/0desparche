@@ -107,7 +107,8 @@
   background: var(--yellow-soft);
 }
 
-.cancelada {
+.cancelada,
+.no_asistio {
   background: var(--bg);
   color: var(--ink-3);
 }

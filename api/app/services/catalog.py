@@ -1,10 +1,11 @@
 from datetime import date, timedelta
 
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core import clock
 from app.core.config import get_settings
-from app.models import Experience
+from app.models import Booking, Experience, Interaction
 from app.repositories.experiences import ExperienceRepository
 from app.schemas.experience import (
     Availability,
@@ -18,6 +19,12 @@ from app.services.errors import NotFound
 
 BUDGETS = {"30": 30000, "60": 60000, "100": 100000}
 COMPANIONS = {"solo", "pareja", "parche", "familia"}
+ZONES = {
+    "chapinero": {"Chapinero", "Chapinero Alto", "Zona G"},
+    "teusaquillo": {"Teusaquillo"},
+    "centro": {"La Candelaria"},
+    "usaquen": {"Usaquén"},
+}
 
 
 def final_price(experience: Experience) -> int:
@@ -36,6 +43,7 @@ def to_card(experience: Experience, rating: tuple[float, int] | None) -> Experie
         tagline=experience.tagline,
         category=experience.category,
         vibe=experience.vibe,
+        effort=experience.effort,
         companions=experience.companions,
         price=experience.price,
         final_price=final_price(experience),
@@ -59,14 +67,14 @@ class CatalogService:
 
     def cards(self) -> list[ExperienceCard]:
         ratings = self.repo.ratings()
-        return [to_card(e, ratings.get(e.id)) for e in self.repo.all()]
+        return [to_card(e, ratings.get(e.id)) for e in self.repo.published()]
 
     def card(self, experience: Experience) -> ExperienceCard:
         return to_card(experience, self.repo.ratings().get(experience.id))
 
     def detail(self, slug: str) -> ExperienceDetail:
         experience = self.repo.by_slug(slug)
-        if experience is None:
+        if experience is None or experience.status != "publicado":
             raise NotFound("Ese plan no existe o ya no está disponible")
         card = self.card(experience)
         reviews = [
@@ -115,7 +123,31 @@ class CatalogService:
     def is_open(self, experience: Experience, days: list[date]) -> bool:
         return any(any(s.spots > 0 for s in self.slots_for(experience, d).slots) for d in days)
 
-    def recommend(self, when: str, company: str, budget: str) -> Recommendation:
+    def affinity(self, user_id: int | None) -> dict[str, float]:
+        if user_id is None:
+            return {}
+        weights: dict[str, float] = {}
+        db = self.repo.db
+        booked = db.scalars(select(Booking).where(Booking.user_id == user_id, Booking.status != "cancelada")).unique()
+        for booking in booked:
+            category = booking.experience.category
+            weights[category] = weights.get(category, 0) + 0.3
+        slugs = {e.slug: e.category for e in self.repo.published()}
+        views = db.scalars(
+            select(Interaction)
+            .where(Interaction.user_id == user_id, Interaction.kind == "vista_plan")
+            .order_by(Interaction.id.desc())
+            .limit(60)
+        )
+        for view in views:
+            category = slugs.get((view.data or {}).get("plan", ""))
+            if category:
+                weights[category] = weights.get(category, 0) + 0.1
+        return {k: min(v, 1.0) for k, v in weights.items()}
+
+    def recommend(
+        self, when: str, company: str, budget: str, where: str = "cualquiera", user_id: int | None = None
+    ) -> Recommendation:
         today = clock.today()
         if when == "hoy":
             days = [today]
@@ -129,7 +161,9 @@ class CatalogService:
             days = [today + timedelta(days=i) for i in range(7)]
         limit = BUDGETS.get(budget)
         ratings = self.repo.ratings()
-        experiences = [e for e in self.repo.all() if self.is_open(e, days)]
+        experiences = [e for e in self.repo.published() if self.is_open(e, days)]
+        zones = ZONES.get(where, set())
+        likes = self.affinity(user_id)
 
         def fits(e: Experience, strict_company: bool, stretch: float) -> bool:
             if limit is not None and final_price(e) > limit * stretch:
@@ -141,7 +175,8 @@ class CatalogService:
         def score(e: Experience) -> float:
             rating, count = ratings.get(e.id, (4.0, 0))
             bonus = 0.3 if e.promo_percent else 0
-            return rating + min(count, 5) * 0.05 + bonus
+            near = 1.2 if e.establishment.zone in zones else 0
+            return rating + min(count, 5) * 0.05 + bonus + near + likes.get(e.category, 0)
 
         relaxed = False
         note = ""
@@ -155,7 +190,7 @@ class CatalogService:
             note = "Encontramos pocos planes dentro de tu presupuesto, así que sumamos unos un poco por encima"
         if len(picked) < 3 and when == "hoy":
             week = [today + timedelta(days=i) for i in range(7)]
-            extra = [e for e in self.repo.all() if e not in picked and self.is_open(e, week) and fits(e, False, 1.4)]
+            extra = [e for e in self.repo.published() if e not in picked and self.is_open(e, week) and fits(e, False, 1.4)]
             picked += extra
             relaxed = True
             note = "Para hoy quedan pocos cupos, así que te mostramos también planes de esta semana"

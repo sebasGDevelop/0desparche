@@ -18,15 +18,36 @@
           "description": "Tres horas para aprender a centrar el barro, levantar una pieza y decorarla. La horneamos y te avisamos cuando esté lista para recoger.",
           "category": "Talleres",
           "vibe": "tranquilo",
-          "companions": ["solo", "pareja", "parche"],
-          "includes": ["Barro y esmaltes", "Delantal", "Horneada de tu pieza", "Café o aromática"],
+          "effort": "bajo",
+          "companions": [
+            "solo",
+            "pareja",
+            "parche"
+          ],
+          "includes": [
+            "Barro y esmaltes",
+            "Delantal",
+            "Horneada de tu pieza",
+            "Café o aromática"
+          ],
           "price": 90000,
           "duration_min": 180,
           "capacity": 10,
           "min_people": 1,
           "max_people": 6,
-          "times": ["10:00", "15:00", "18:30"],
-          "weekdays": [1, 2, 3, 4, 5, 6],
+          "times": [
+            "10:00",
+            "15:00",
+            "18:30"
+          ],
+          "weekdays": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
           "cover": "terracota",
           "promo_percent": 20,
           "promo_label": "20 % menos por lanzamiento"
@@ -51,15 +72,36 @@
           "description": "Un barista te guía por cinco cafés colombianos y tres métodos de preparación. Sales sabiendo qué pedir y por qué.",
           "category": "Cafés",
           "vibe": "tranquilo",
-          "companions": ["solo", "pareja", "parche"],
-          "includes": ["5 cafés de origen", "Postre de la casa", "Guía de catación"],
+          "effort": "bajo",
+          "companions": [
+            "solo",
+            "pareja",
+            "parche"
+          ],
+          "includes": [
+            "5 cafés de origen",
+            "Postre de la casa",
+            "Guía de catación"
+          ],
           "price": 45000,
           "duration_min": 90,
           "capacity": 8,
           "min_people": 1,
           "max_people": 6,
-          "times": ["11:00", "16:00", "18:00"],
-          "weekdays": [0, 1, 2, 3, 4, 5, 6],
+          "times": [
+            "11:00",
+            "16:00",
+            "18:00"
+          ],
+          "weekdays": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
           "cover": "cafe",
           "promo_percent": 15,
           "promo_label": "15 % de lanzamiento"
@@ -84,15 +126,37 @@
           "description": "Una sala inspirada en el Bogotazo. Trabajen en equipo, resuelvan pistas y salgan antes de que se acabe el tiempo.",
           "category": "Juegos",
           "vibe": "vibrante",
-          "companions": ["pareja", "parche", "familia"],
-          "includes": ["Sala privada", "Game master", "Foto de grupo"],
+          "effort": "medio",
+          "companions": [
+            "pareja",
+            "parche",
+            "familia"
+          ],
+          "includes": [
+            "Sala privada",
+            "Game master",
+            "Foto de grupo"
+          ],
           "price": 55000,
           "duration_min": 60,
           "capacity": 6,
           "min_people": 2,
           "max_people": 6,
-          "times": ["14:00", "16:00", "18:00", "20:00"],
-          "weekdays": [0, 1, 2, 3, 4, 5, 6],
+          "times": [
+            "14:00",
+            "16:00",
+            "18:00",
+            "20:00"
+          ],
+          "weekdays": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
           "cover": "noche",
           "promo_percent": 0,
           "promo_label": ""
@@ -117,15 +181,35 @@
           "description": "Clase de iniciación en muro de bloque con colchonetas. Aprendes técnica básica y luego juegas a resolver rutas con tu gente.",
           "category": "Deporte",
           "vibe": "vibrante",
-          "companions": ["solo", "pareja", "parche"],
-          "includes": ["Zapatillas de escalada", "Magnesio", "Instructor"],
+          "effort": "alto",
+          "companions": [
+            "solo",
+            "pareja",
+            "parche"
+          ],
+          "includes": [
+            "Zapatillas de escalada",
+            "Magnesio",
+            "Instructor"
+          ],
           "price": 38000,
           "duration_min": 90,
           "capacity": 12,
           "min_people": 1,
           "max_people": 8,
-          "times": ["07:00", "17:00", "19:00"],
-          "weekdays": [0, 1, 2, 3, 4, 5],
+          "times": [
+            "07:00",
+            "17:00",
+            "19:00"
+          ],
+          "weekdays": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
           "cover": "bosque",
           "promo_percent": 0,
           "promo_label": ""
@@ -150,15 +234,35 @@
           "description": "Mesa reservada por tres horas con un anfitrión que les recomienda y explica juegos según el grupo. Incluye una bebida por persona.",
           "category": "Juegos",
           "vibe": "vibrante",
-          "companions": ["pareja", "parche", "familia"],
-          "includes": ["Mesa por 3 horas", "Anfitrión de juegos", "Una bebida"],
+          "effort": "bajo",
+          "companions": [
+            "pareja",
+            "parche",
+            "familia"
+          ],
+          "includes": [
+            "Mesa por 3 horas",
+            "Anfitrión de juegos",
+            "Una bebida"
+          ],
           "price": 25000,
           "duration_min": 180,
           "capacity": 24,
           "min_people": 2,
           "max_people": 8,
-          "times": ["15:00", "18:00", "19:30"],
-          "weekdays": [1, 2, 3, 4, 5, 6],
+          "times": [
+            "15:00",
+            "18:00",
+            "19:30"
+          ],
+          "weekdays": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
           "cover": "rojo",
           "promo_percent": 0,
           "promo_label": ""
@@ -183,15 +287,34 @@
           "description": "Dos horas caminando por La Candelaria con un artista que pintó varios de los murales. Termina con un mini taller de stencil.",
           "category": "Cultura",
           "vibe": "cultural",
-          "companions": ["solo", "pareja", "parche", "familia"],
-          "includes": ["Guía artista", "Taller de stencil", "Chicha o limonada"],
+          "effort": "medio",
+          "companions": [
+            "solo",
+            "pareja",
+            "parche",
+            "familia"
+          ],
+          "includes": [
+            "Guía artista",
+            "Taller de stencil",
+            "Chicha o limonada"
+          ],
           "price": 35000,
           "duration_min": 120,
           "capacity": 15,
           "min_people": 1,
           "max_people": 8,
-          "times": ["10:00", "14:00"],
-          "weekdays": [2, 3, 4, 5, 6],
+          "times": [
+            "10:00",
+            "14:00"
+          ],
+          "weekdays": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
           "cover": "mural",
           "promo_percent": 0,
           "promo_label": ""
@@ -216,15 +339,32 @@
           "description": "Preparan juntos un ajiaco santafereño completo y arepas de maíz pelao. Al final se sientan a la mesa a comer lo que hicieron.",
           "category": "Comida",
           "vibe": "familiar",
-          "companions": ["pareja", "parche", "familia"],
-          "includes": ["Ingredientes", "Almuerzo completo", "Recetario"],
+          "effort": "bajo",
+          "companions": [
+            "pareja",
+            "parche",
+            "familia"
+          ],
+          "includes": [
+            "Ingredientes",
+            "Almuerzo completo",
+            "Recetario"
+          ],
           "price": 85000,
           "duration_min": 150,
           "capacity": 12,
           "min_people": 1,
           "max_people": 6,
-          "times": ["11:00", "17:30"],
-          "weekdays": [3, 4, 5, 6],
+          "times": [
+            "11:00",
+            "17:30"
+          ],
+          "weekdays": [
+            3,
+            4,
+            5,
+            6
+          ],
           "cover": "amarillo",
           "promo_percent": 0,
           "promo_label": ""
@@ -249,15 +389,33 @@
           "description": "Caminata guiada de dificultad media por los cerros orientales con parada en el mirador. Ideal para arrancar el día con aire puro.",
           "category": "Aire libre",
           "vibe": "tranquilo",
-          "companions": ["solo", "pareja", "parche", "familia"],
-          "includes": ["Guía certificado", "Seguro", "Snack y agua"],
+          "effort": "alto",
+          "companions": [
+            "solo",
+            "pareja",
+            "parche",
+            "familia"
+          ],
+          "includes": [
+            "Guía certificado",
+            "Seguro",
+            "Snack y agua"
+          ],
           "price": 30000,
           "duration_min": 180,
           "capacity": 20,
           "min_people": 1,
           "max_people": 8,
-          "times": ["06:00", "08:00"],
-          "weekdays": [1, 3, 5, 6],
+          "times": [
+            "06:00",
+            "08:00"
+          ],
+          "weekdays": [
+            1,
+            3,
+            5,
+            6
+          ],
           "cover": "bosque",
           "promo_percent": 0,
           "promo_label": ""
@@ -282,15 +440,32 @@
           "description": "Eliges papeles, aprendes la costura copta y sales con una libreta única. Perfecto para regalar o para tus apuntes.",
           "category": "Talleres",
           "vibe": "tranquilo",
-          "companions": ["solo", "pareja", "parche"],
-          "includes": ["Materiales", "Herramientas", "Libreta terminada"],
+          "effort": "bajo",
+          "companions": [
+            "solo",
+            "pareja",
+            "parche"
+          ],
+          "includes": [
+            "Materiales",
+            "Herramientas",
+            "Libreta terminada"
+          ],
           "price": 60000,
           "duration_min": 150,
           "capacity": 8,
           "min_people": 1,
           "max_people": 5,
-          "times": ["10:00", "15:00"],
-          "weekdays": [2, 4, 5, 6],
+          "times": [
+            "10:00",
+            "15:00"
+          ],
+          "weekdays": [
+            2,
+            4,
+            5,
+            6
+          ],
           "cover": "crema",
           "promo_percent": 0,
           "promo_label": ""
@@ -315,15 +490,30 @@
           "description": "Cada noche una película distinta en pantalla grande al aire libre. Hay cobijas, puffs y crispetas recién hechas.",
           "category": "Cultura",
           "vibe": "romántico",
-          "companions": ["pareja", "parche"],
-          "includes": ["Puesto con cobija", "Crispetas", "Bebida caliente"],
+          "effort": "bajo",
+          "companions": [
+            "pareja",
+            "parche"
+          ],
+          "includes": [
+            "Puesto con cobija",
+            "Crispetas",
+            "Bebida caliente"
+          ],
           "price": 42000,
           "duration_min": 150,
           "capacity": 30,
           "min_people": 1,
           "max_people": 6,
-          "times": ["19:30"],
-          "weekdays": [3, 4, 5, 6],
+          "times": [
+            "19:30"
+          ],
+          "weekdays": [
+            3,
+            4,
+            5,
+            6
+          ],
           "cover": "noche",
           "promo_percent": 0,
           "promo_label": ""
@@ -348,15 +538,34 @@
           "description": "Clase grupal para principiantes con rotación de parejas. Después de la clase queda la pista abierta para practicar.",
           "category": "Baile",
           "vibe": "vibrante",
-          "companions": ["solo", "pareja", "parche"],
-          "includes": ["Clase de 60 min", "Pista libre después", "Agua"],
+          "effort": "medio",
+          "companions": [
+            "solo",
+            "pareja",
+            "parche"
+          ],
+          "includes": [
+            "Clase de 60 min",
+            "Pista libre después",
+            "Agua"
+          ],
           "price": 28000,
           "duration_min": 90,
           "capacity": 24,
           "min_people": 1,
           "max_people": 8,
-          "times": ["18:30", "20:00"],
-          "weekdays": [0, 1, 2, 3, 4, 5],
+          "times": [
+            "18:30",
+            "20:00"
+          ],
+          "weekdays": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
           "cover": "rojo",
           "promo_percent": 0,
           "promo_label": ""
@@ -381,15 +590,30 @@
           "description": "Clase de yoga para todos los niveles en un jardín interior, seguida de un brunch con pan de masa madre, fruta y café.",
           "category": "Bienestar",
           "vibe": "tranquilo",
-          "companions": ["solo", "pareja", "parche"],
-          "includes": ["Clase de yoga", "Mat", "Brunch completo"],
+          "effort": "medio",
+          "companions": [
+            "solo",
+            "pareja",
+            "parche"
+          ],
+          "includes": [
+            "Clase de yoga",
+            "Mat",
+            "Brunch completo"
+          ],
           "price": 65000,
           "duration_min": 120,
           "capacity": 14,
           "min_people": 1,
           "max_people": 6,
-          "times": ["08:00", "10:00"],
-          "weekdays": [5, 6],
+          "times": [
+            "08:00",
+            "10:00"
+          ],
+          "weekdays": [
+            5,
+            6
+          ],
           "cover": "verde",
           "promo_percent": 0,
           "promo_label": ""
@@ -414,15 +638,31 @@
           "description": "Recorren la planta, conocen cómo se hace la cerveza y prueban seis estilos con una tabla de quesos y embutidos.",
           "category": "Comida",
           "vibe": "vibrante",
-          "companions": ["pareja", "parche"],
-          "includes": ["6 cervezas de prueba", "Tabla para compartir", "Recorrido por la planta"],
+          "effort": "bajo",
+          "companions": [
+            "pareja",
+            "parche"
+          ],
+          "includes": [
+            "6 cervezas de prueba",
+            "Tabla para compartir",
+            "Recorrido por la planta"
+          ],
           "price": 48000,
           "duration_min": 120,
           "capacity": 16,
           "min_people": 2,
           "max_people": 8,
-          "times": ["17:00", "19:30"],
-          "weekdays": [2, 3, 4, 5],
+          "times": [
+            "17:00",
+            "19:30"
+          ],
+          "weekdays": [
+            2,
+            3,
+            4,
+            5
+          ],
           "cover": "amarillo",
           "promo_percent": 0,
           "promo_label": ""
@@ -447,15 +687,33 @@
           "description": "Aprendes a armar un terrario cerrado con musgos y plantas nativas, y cómo cuidarlo para que dure años.",
           "category": "Talleres",
           "vibe": "tranquilo",
-          "companions": ["solo", "pareja", "parche", "familia"],
-          "includes": ["Frasco de vidrio", "Plantas y sustrato", "Guía de cuidado"],
+          "effort": "bajo",
+          "companions": [
+            "solo",
+            "pareja",
+            "parche",
+            "familia"
+          ],
+          "includes": [
+            "Frasco de vidrio",
+            "Plantas y sustrato",
+            "Guía de cuidado"
+          ],
           "price": 52000,
           "duration_min": 90,
           "capacity": 10,
           "min_people": 1,
           "max_people": 6,
-          "times": ["11:00", "16:00"],
-          "weekdays": [1, 3, 5, 6],
+          "times": [
+            "11:00",
+            "16:00"
+          ],
+          "weekdays": [
+            1,
+            3,
+            5,
+            6
+          ],
           "cover": "verde",
           "promo_percent": 10,
           "promo_label": "10 % de bienvenida"
@@ -469,7 +727,7 @@
       "address": "Calle 63 # 11-27",
       "phone": "601 555 0115",
       "description": "Karaoke con cabinas privadas.",
-      "lat": 4.6480,
+      "lat": 4.648,
       "lng": -74.0641,
       "commission_rate": 0.1,
       "experiences": [
@@ -480,15 +738,34 @@
           "description": "Dos horas de cabina privada con más de 20.000 canciones, luces y micrófonos inalámbricos.",
           "category": "Juegos",
           "vibe": "vibrante",
-          "companions": ["pareja", "parche"],
-          "includes": ["Cabina por 2 horas", "Dos micrófonos", "Jarra de limonada"],
+          "effort": "bajo",
+          "companions": [
+            "pareja",
+            "parche"
+          ],
+          "includes": [
+            "Cabina por 2 horas",
+            "Dos micrófonos",
+            "Jarra de limonada"
+          ],
           "price": 30000,
           "duration_min": 120,
           "capacity": 20,
           "min_people": 2,
           "max_people": 10,
-          "times": ["16:00", "18:00", "20:00", "22:00"],
-          "weekdays": [2, 3, 4, 5, 6],
+          "times": [
+            "16:00",
+            "18:00",
+            "20:00",
+            "22:00"
+          ],
+          "weekdays": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
           "cover": "noche",
           "promo_percent": 0,
           "promo_label": ""
@@ -503,7 +780,7 @@
       "phone": "601 555 0116",
       "description": "Recorridos en bici por el centro histórico.",
       "lat": 4.5967,
-      "lng": -74.0730,
+      "lng": -74.073,
       "commission_rate": 0.1,
       "experiences": [
         {
@@ -513,15 +790,30 @@
           "description": "Recorrido en bicicleta por el centro histórico con paradas para contar leyendas bogotanas. Bici, casco y luces incluidos.",
           "category": "Aire libre",
           "vibe": "cultural",
-          "companions": ["solo", "pareja", "parche"],
-          "includes": ["Bicicleta y casco", "Guía", "Canelazo al final"],
+          "effort": "medio",
+          "companions": [
+            "solo",
+            "pareja",
+            "parche"
+          ],
+          "includes": [
+            "Bicicleta y casco",
+            "Guía",
+            "Canelazo al final"
+          ],
           "price": 32000,
           "duration_min": 150,
           "capacity": 16,
           "min_people": 1,
           "max_people": 8,
-          "times": ["18:30"],
-          "weekdays": [3, 4, 5],
+          "times": [
+            "18:30"
+          ],
+          "weekdays": [
+            3,
+            4,
+            5
+          ],
           "cover": "grafito",
           "promo_percent": 0,
           "promo_label": ""
@@ -530,31 +822,161 @@
     }
   ],
   "reviews": [
-    ["taller-ceramica-torno", 5, "Valentina R.", "Salí con una taza torcida pero mía. La profe tiene una paciencia increíble."],
-    ["taller-ceramica-torno", 5, "Julián P.", "Plan perfecto para hacer con mi novia, nada que ver con ir a cine otra vez."],
-    ["taller-ceramica-torno", 4, "Sara M.", "Muy bueno, solo que el sábado estaba lleno. Entre semana es más tranqui."],
-    ["cata-cafe-origen", 5, "Andrés F.", "Nunca pensé que el café supiera a frutos rojos. Volvería."],
-    ["cata-cafe-origen", 5, "Laura G.", "El barista explica súper bien y el precio es justo lo que decía la app."],
-    ["cata-cafe-origen", 4, "Mateo C.", "Bonito lugar, la cata es corta pero vale la pena."],
-    ["escape-room-archivo", 5, "Daniela T.", "Nos encerramos 5 amigos y salimos con 2 minutos de sobra. Épico."],
-    ["escape-room-archivo", 4, "Camilo V.", "La historia del Bogotazo le da un toque distinto. Pistas difíciles."],
-    ["escalada-principiantes", 5, "Natalia B.", "Me daba miedo y terminé subiendo tres rutas. El instructor es muy bacano."],
-    ["escalada-principiantes", 4, "Felipe O.", "Buen ejercicio, quedé adolorido al otro día."],
-    ["noche-juegos-mesa", 5, "Paula S.", "El anfitrión nos recomendó juegos perfectos para el grupo. Cero celular."],
-    ["noche-juegos-mesa", 5, "Santiago L.", "Barato y súper entretenido para un viernes."],
-    ["recorrido-grafiti", 5, "Isabella H.", "Ver los murales con quien los pintó es otra cosa."],
-    ["recorrido-grafiti", 4, "Diego A.", "Buen recorrido, lleven buen calzado."],
-    ["clase-ajiaco-arepas", 5, "Mariana E.", "El ajiaco quedó mejor que el de mi mamá, no le digan."],
-    ["sendero-quebrada-la-vieja", 5, "Tomás R.", "Increíble salir de la ciudad sin salir de la ciudad."],
-    ["sendero-quebrada-la-vieja", 4, "Ana T.", "Madrugar vale la pena. El guía conoce cada planta."],
-    ["taller-encuadernacion", 5, "Luisa F.", "Hice una libreta para regalar y quedó preciosa."],
-    ["cine-terraza", 5, "Daniel R.", "Plan de pareja perfecto, las cobijas son clave."],
-    ["cine-terraza", 4, "Carolina P.", "Hace frío, pero con la bebida caliente se pasa."],
-    ["clase-salsa", 5, "Juan D.", "Llegué con dos pies izquierdos y salí bailando."],
-    ["yoga-brunch", 5, "Manuela Q.", "El brunch es delicioso y el jardín es un oasis."],
-    ["cata-cervezas", 4, "Sebastián G.", "Buena variedad, la tabla es para compartir de verdad."],
-    ["taller-terrarios", 5, "Gabriela N.", "Mi terrario sigue vivo después de un mes."],
-    ["karaoke-cabina", 5, "Alejandro M.", "Cantamos dos horas sin parar, la cabina es muy cómoda."],
-    ["bici-leyendas", 5, "Juliana C.", "Las leyendas dan miedo de verdad y el canelazo al final es lo mejor."]
+    [
+      "taller-ceramica-torno",
+      5,
+      "Valentina R.",
+      "Salí con una taza torcida pero mía. La profe tiene una paciencia increíble."
+    ],
+    [
+      "taller-ceramica-torno",
+      5,
+      "Julián P.",
+      "Plan perfecto para hacer con mi novia, nada que ver con ir a cine otra vez."
+    ],
+    [
+      "taller-ceramica-torno",
+      4,
+      "Sara M.",
+      "Muy bueno, solo que el sábado estaba lleno. Entre semana es más tranqui."
+    ],
+    [
+      "cata-cafe-origen",
+      5,
+      "Andrés F.",
+      "Nunca pensé que el café supiera a frutos rojos. Volvería."
+    ],
+    [
+      "cata-cafe-origen",
+      5,
+      "Laura G.",
+      "El barista explica súper bien y el precio es justo lo que decía la app."
+    ],
+    [
+      "cata-cafe-origen",
+      4,
+      "Mateo C.",
+      "Bonito lugar, la cata es corta pero vale la pena."
+    ],
+    [
+      "escape-room-archivo",
+      5,
+      "Daniela T.",
+      "Nos encerramos 5 amigos y salimos con 2 minutos de sobra. Épico."
+    ],
+    [
+      "escape-room-archivo",
+      4,
+      "Camilo V.",
+      "La historia del Bogotazo le da un toque distinto. Pistas difíciles."
+    ],
+    [
+      "escalada-principiantes",
+      5,
+      "Natalia B.",
+      "Me daba miedo y terminé subiendo tres rutas. El instructor es muy bacano."
+    ],
+    [
+      "escalada-principiantes",
+      4,
+      "Felipe O.",
+      "Buen ejercicio, quedé adolorido al otro día."
+    ],
+    [
+      "noche-juegos-mesa",
+      5,
+      "Paula S.",
+      "El anfitrión nos recomendó juegos perfectos para el grupo. Cero celular."
+    ],
+    [
+      "noche-juegos-mesa",
+      5,
+      "Santiago L.",
+      "Barato y súper entretenido para un viernes."
+    ],
+    [
+      "recorrido-grafiti",
+      5,
+      "Isabella H.",
+      "Ver los murales con quien los pintó es otra cosa."
+    ],
+    [
+      "recorrido-grafiti",
+      4,
+      "Diego A.",
+      "Buen recorrido, lleven buen calzado."
+    ],
+    [
+      "clase-ajiaco-arepas",
+      5,
+      "Mariana E.",
+      "El ajiaco quedó mejor que el de mi mamá, no le digan."
+    ],
+    [
+      "sendero-quebrada-la-vieja",
+      5,
+      "Tomás R.",
+      "Increíble salir de la ciudad sin salir de la ciudad."
+    ],
+    [
+      "sendero-quebrada-la-vieja",
+      4,
+      "Ana T.",
+      "Madrugar vale la pena. El guía conoce cada planta."
+    ],
+    [
+      "taller-encuadernacion",
+      5,
+      "Luisa F.",
+      "Hice una libreta para regalar y quedó preciosa."
+    ],
+    [
+      "cine-terraza",
+      5,
+      "Daniel R.",
+      "Plan de pareja perfecto, las cobijas son clave."
+    ],
+    [
+      "cine-terraza",
+      4,
+      "Carolina P.",
+      "Hace frío, pero con la bebida caliente se pasa."
+    ],
+    [
+      "clase-salsa",
+      5,
+      "Juan D.",
+      "Llegué con dos pies izquierdos y salí bailando."
+    ],
+    [
+      "yoga-brunch",
+      5,
+      "Manuela Q.",
+      "El brunch es delicioso y el jardín es un oasis."
+    ],
+    [
+      "cata-cervezas",
+      4,
+      "Sebastián G.",
+      "Buena variedad, la tabla es para compartir de verdad."
+    ],
+    [
+      "taller-terrarios",
+      5,
+      "Gabriela N.",
+      "Mi terrario sigue vivo después de un mes."
+    ],
+    [
+      "karaoke-cabina",
+      5,
+      "Alejandro M.",
+      "Cantamos dos horas sin parar, la cabina es muy cómoda."
+    ],
+    [
+      "bici-leyendas",
+      5,
+      "Juliana C.",
+      "Las leyendas dan miedo de verdad y el canelazo al final es lo mejor."
+    ]
   ]
 }

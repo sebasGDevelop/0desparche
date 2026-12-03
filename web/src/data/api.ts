@@ -4,6 +4,7 @@ import type {
   BookingInput,
   CheckinResult,
   LoginInput,
+  PartnerBooking,
   PartnerSummary,
   PlanCard,
   PlanDetail,
@@ -47,6 +48,7 @@ export interface Api {
   erase(): Promise<void>;
   partnerSummary(): Promise<PartnerSummary>;
   checkin(code: string): Promise<CheckinResult>;
+  noShow(code: string): Promise<PartnerBooking>;
   track(kind: string, data?: Record<string, unknown>): Promise<void>;
 }
 

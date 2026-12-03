@@ -1,8 +1,8 @@
 import { ArrowLeft, Compass, SlidersHorizontal } from "lucide-react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useRecommend } from "@/app/queries";
-import { BUDGET_OPTIONS, COMPANY_OPTIONS, WHEN_OPTIONS } from "@/domain/options";
-import type { Budget, CompanyChoice, RecommendQuery, When } from "@/domain/types";
+import { BUDGET_OPTIONS, COMPANY_OPTIONS, WHEN_OPTIONS, WHERE_OPTIONS } from "@/domain/options";
+import type { Budget, CompanyChoice, RecommendQuery, When, Where } from "@/domain/types";
 import { ButtonLink } from "@/ui/Button";
 import { PlanCard } from "@/ui/PlanCard";
 import { Empty, ErrorBox, Skeleton } from "@/ui/States";
@@ -18,6 +18,7 @@ export function ResultsPage() {
     cuando: pick<When>(params.get("cuando"), WHEN_OPTIONS, "semana"),
     con: pick<CompanyChoice>(params.get("con"), [...COMPANY_OPTIONS, { value: "cualquiera" }], "cualquiera"),
     presupuesto: pick<Budget>(params.get("presupuesto"), BUDGET_OPTIONS, "libre"),
+    donde: pick<Where>(params.get("donde"), WHERE_OPTIONS, "cualquiera"),
   };
   const { data, isLoading, error, refetch } = useRecommend(query);
   const label = (list: { value: string; label: string }[], v: string) => list.find((o) => o.value === v)?.label ?? v;
@@ -34,6 +35,7 @@ export function ResultsPage() {
         <span>{label(WHEN_OPTIONS, query.cuando)}</span>
         <span>{query.con === "cualquiera" ? "Con quien sea" : label(COMPANY_OPTIONS, query.con)}</span>
         <span>{label(BUDGET_OPTIONS, query.presupuesto)}</span>
+        {query.donde !== "cualquiera" && <span>{label(WHERE_OPTIONS, query.donde ?? "")}</span>}
         <Link to="/" className={styles.edit}>
           <SlidersHorizontal size={16} aria-hidden />
           Ajustar

@@ -24,6 +24,7 @@ class UserOut(BaseModel):
     points: int
     referral_code: str
     establishment_id: int | None
+    no_shows: int = 0
 
 
 class TokenOut(BaseModel):

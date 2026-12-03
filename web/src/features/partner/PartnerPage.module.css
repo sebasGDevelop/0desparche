@@ -228,3 +228,18 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
+
+.missed {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--ink-3);
+  font-weight: 800;
+}
+
+.rowActions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}

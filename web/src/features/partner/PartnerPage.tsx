@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Camera, CheckCircle2, LogOut, ScanLine, Store } from "lucide-react";
+import { Camera, CheckCircle2, LogOut, ScanLine, Store, XCircle } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { keys } from "@/app/queries";
 import { useSession } from "@/app/session";
@@ -71,7 +71,7 @@ function PartnerLogin() {
   );
 }
 
-function Row({ b, onArrive, busy }: { b: PartnerBooking; onArrive?: () => void; busy?: boolean }) {
+function Row({ b, onArrive, onMiss, busy }: { b: PartnerBooking; onArrive?: () => void; onMiss?: () => void; busy?: boolean }) {
   return (
     <li className={styles.row}>
       <div className={styles.rowMain}>
@@ -85,10 +85,21 @@ function Row({ b, onArrive, busy }: { b: PartnerBooking; onArrive?: () => void; 
         <span className={styles.arrived}>
           <CheckCircle2 size={16} aria-hidden /> Llegó
         </span>
+      ) : b.status === "no_asistio" ? (
+        <span className={styles.missed}>
+          <XCircle size={16} aria-hidden /> No llegó
+        </span>
       ) : onArrive ? (
-        <Button small variant="dark" onClick={onArrive} loading={busy}>
-          Marcar llegada
-        </Button>
+        <div className={styles.rowActions}>
+          {onMiss && (
+            <Button small variant="secondary" onClick={onMiss} disabled={busy}>
+              No llegó
+            </Button>
+          )}
+          <Button small variant="dark" onClick={onArrive} loading={busy}>
+            Marcar llegada
+          </Button>
+        </div>
       ) : null}
     </li>
   );
@@ -120,6 +131,15 @@ export function PartnerPage() {
       setResult(null);
       setError(e instanceof ApiError ? e.message : "No pudimos registrar la llegada");
     },
+  });
+
+  const miss = useMutation({
+    mutationFn: (value: string) => api.noShow(value),
+    onSuccess: (data) => {
+      client.invalidateQueries({ queryKey: keys.partner });
+      toast.show(`${data.guest} quedó como inasistencia`);
+    },
+    onError: (e) => toast.show(e instanceof ApiError ? e.message : "No pudimos marcar la inasistencia"),
   });
 
   if (!isPartner) return <PartnerLogin />;
@@ -221,7 +241,11 @@ export function PartnerPage() {
             ) : (
               <ul className={styles.list}>
                 {s.today.map((b) => (
-                  <Row key={b.code} b={b} busy={checkin.isPending && checkin.variables === b.code} onArrive={() => checkin.mutate(b.code)} />
+                  <Row key={b.code} b={b} busy={(checkin.isPending && checkin.variables === b.code) || (miss.isPending && miss.variables === b.code)} onArrive={() => checkin.mutate(b.code)}
+                    onMiss={() => {
+                      if (window.confirm(`¿${b.guest} no llegó? Pierde 20 puntos.`)) miss.mutate(b.code);
+                    }}
+                  />
                 ))}
               </ul>
             )}

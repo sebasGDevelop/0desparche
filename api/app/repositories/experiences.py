@@ -13,6 +13,10 @@ class ExperienceRepository:
     def all(self) -> list[Experience]:
         return list(self.db.scalars(select(Experience).order_by(Experience.id)).unique())
 
+    def published(self) -> list[Experience]:
+        query = select(Experience).where(Experience.status == "publicado").order_by(Experience.id)
+        return list(self.db.scalars(query).unique())
+
     def by_slug(self, slug: str) -> Experience | None:
         return self.db.scalars(select(Experience).where(Experience.slug == slug)).unique().first()
 

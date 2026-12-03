@@ -29,6 +29,7 @@ def user_out(user: User) -> UserOut:
         points=user.points,
         referral_code=user.referral_code,
         establishment_id=user.establishment_id,
+        no_shows=user.no_shows,
     )
 
 

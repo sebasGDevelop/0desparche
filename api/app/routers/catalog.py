@@ -23,13 +23,14 @@ def recommend(
     cuando: Literal["hoy", "finde", "semana"] = "semana",
     con: Literal["solo", "pareja", "parche", "familia", "cualquiera"] = "cualquiera",
     presupuesto: Literal["30", "60", "100", "libre"] = "libre",
+    donde: Literal["cualquiera", "chapinero", "teusaquillo", "centro", "usaquen"] = "cualquiera",
 ) -> Recommendation:
-    result = CatalogService(db).recommend(cuando, con, presupuesto)
+    result = CatalogService(db).recommend(cuando, con, presupuesto, donde, user.id if user else None)
     db.add(
         Interaction(
             user_id=user.id if user else None,
             kind="busqueda",
-            data={"cuando": cuando, "con": con, "presupuesto": presupuesto, "resultados": len(result.plans)},
+            data={"cuando": cuando, "con": con, "presupuesto": presupuesto, "donde": donde, "resultados": len(result.plans)},
         )
     )
     db.commit()

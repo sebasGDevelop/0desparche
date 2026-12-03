@@ -87,6 +87,13 @@ Demo: https://sebasgdevelop.github.io/0desparche/
 
 Quedaron construidas todas las historias del usuario (H1 a H16) y las del aliado A1 a A4. En vez de fotos, cada plan tiene su propio objeto 3D.
 
+También quedaron estas, que salen de la descripción del negocio y del Data Strategy Canvas:
+
+- Elegir la zona de Bogotá (¿Por dónde?) al pedir planes.
+- Ver y filtrar por esfuerzo físico (suave, moderado o exigente).
+- El aliado marca "No llegó": el cliente pierde 20 puntos y con 3 inasistencias ya no cancela gratis.
+- La recomendación aprende de lo que reservas y de los planes que abres.
+
 Quedan para después:
 
 - A5: el aliado edita cupos, horarios y precio desde el panel. Hoy se cambian en los datos semilla.
