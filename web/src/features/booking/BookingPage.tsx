@@ -73,8 +73,8 @@ export function BookingPage() {
       askAuth("Crea tu cuenta para confirmar", () => book.mutate());
       return;
     }
-    if (user.role === "partner") {
-      toast.show("Las cuentas de aliado no pueden reservar. Usa una cuenta personal", "error");
+    if (user.role !== "user") {
+      toast.show("Esta cuenta no puede reservar. Usa una cuenta personal", "error");
       return;
     }
     book.mutate();

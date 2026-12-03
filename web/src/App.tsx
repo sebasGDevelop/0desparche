@@ -6,6 +6,8 @@ import { BookingPage } from "@/features/booking/BookingPage";
 import { ConfirmationPage } from "@/features/booking/ConfirmationPage";
 import { ExplorePage } from "@/features/explore/ExplorePage";
 import { HelpPage } from "@/features/help/HelpPage";
+import { ComparePage } from "@/features/compare/ComparePage";
+import { AdminPage } from "@/features/manage/AdminPage";
 import { PartnerPage } from "@/features/partner/PartnerPage";
 import { PlanPage } from "@/features/plan/PlanPage";
 import { ProfilePage } from "@/features/profile/ProfilePage";
@@ -59,6 +61,9 @@ export function App() {
         <Route path="/perfil" element={<ProfilePage />} />
         <Route path="/entrar" element={<AuthPage />} />
         <Route path="/aliado" element={<PartnerPage />} />
+        <Route path="/admin" element={<AdminPage />} />
+        <Route path="/comparar/:a" element={<ComparePage />} />
+        <Route path="/comparar/:a/:b" element={<ComparePage />} />
         <Route path="/ayuda" element={<HelpPage />} />
         <Route path="*" element={<NotFound />} />
       </Routes>

@@ -342,3 +342,13 @@
 .facts div:last-child:nth-child(odd) {
   grid-column: 1 / -1;
 }
+
+.compare {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 6px;
+  font-weight: 700;
+  color: var(--ink);
+}

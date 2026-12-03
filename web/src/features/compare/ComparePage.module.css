@@ -1,0 +1,153 @@
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: 0;
+  font: inherit;
+  font-weight: 700;
+  color: var(--ink-2);
+  cursor: pointer;
+  min-height: 44px;
+  padding: 0;
+  margin-bottom: 8px;
+}
+
+.title {
+  font-size: clamp(1.75rem, 6vw, 2.5rem);
+  margin: 6px 0 12px;
+}
+
+.picker {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+
+.picker a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 8px 12px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  color: var(--ink-2);
+  text-decoration: none;
+}
+
+.picker a:hover {
+  border-color: var(--ink-3);
+}
+
+.picker img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.picker span {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.9375rem;
+}
+
+.picker strong {
+  color: var(--ink);
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg, 20px);
+  overflow: hidden;
+}
+
+.table thead th {
+  padding: 16px 8px 12px;
+  text-align: center;
+  vertical-align: bottom;
+}
+
+.table thead img {
+  display: block;
+  width: min(120px, 100%);
+  aspect-ratio: 1;
+  object-fit: contain;
+  margin: 0 auto 8px;
+}
+
+.table thead a {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.table td:first-child,
+.table thead td {
+  width: 30%;
+}
+
+.table tbody th {
+  text-align: left;
+  font-size: 0.875rem;
+  color: var(--ink-3);
+  font-weight: 700;
+  padding: 12px;
+  border-top: 1px solid var(--line);
+  width: 30%;
+}
+
+.table tbody td {
+  padding: 12px 8px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.win {
+  background: #e3f4e8;
+  color: #1d6b35;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.swap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+  min-height: 44px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+@media (max-width: 560px) {
+  .table tbody th {
+    font-size: 0.8125rem;
+    padding: 10px 8px;
+  }
+
+  .table tbody td {
+    font-size: 0.875rem;
+  }
+
+  .actions {
+    grid-template-columns: 1fr;
+  }
+}

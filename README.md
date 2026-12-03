@@ -10,6 +10,7 @@ Proyecto de Marketing y Gestión de Negocios Digitales, Universidad Nacional de 
 | --- | --- | --- |
 | Usuario | camila@0desparche.co | desparche123 |
 | Aliado (taller Barro Vivo) | laura@barrovivo.co | aliado123 |
+| Equipo 0desparche (en `#/admin`) | admin@0desparche.co | admin123 |
 
 En la pantalla de entrar hay un botón que llena estos datos por ti.
 

@@ -1,4 +1,4 @@
-import { Activity, ArrowLeft, BadgeCheck, CalendarCheck, Check, Clock, MapPin, Share2, Users } from "lucide-react";
+import { Activity, ArrowLeft, BadgeCheck, Columns2, CalendarCheck, Check, Clock, MapPin, Share2, Users } from "lucide-react";
 import { useEffect } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { usePlan } from "@/app/queries";
@@ -104,6 +104,10 @@ export function PlanPage() {
             <span>Ver reseñas</span>
           </a>
           <p className={styles.tagline}>{plan.tagline}</p>
+          <Link to={`/comparar/${plan.slug}`} className={styles.compare}>
+            <Columns2 size={18} aria-hidden />
+            Comparar con otro plan
+          </Link>
 
           <dl className={styles.facts}>
             <div>

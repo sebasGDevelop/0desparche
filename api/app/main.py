@@ -8,7 +8,7 @@ from fastapi.staticfiles import StaticFiles
 
 from app.core.config import get_settings
 from app.core.database import Base, SessionLocal, engine
-from app.routers import accounts, bookings, catalog, events, partner
+from app.routers import accounts, bookings, catalog, events, partner, plans
 from app.seed.loader import seed
 from app.services.errors import DomainError
 
@@ -41,7 +41,7 @@ def create_app() -> FastAPI:
     def health() -> dict:
         return {"ok": True}
 
-    for module in (catalog, accounts, bookings, partner, events):
+    for module in (catalog, accounts, bookings, partner, plans, events):
         app.include_router(module.router)
 
     dist = Path(settings.web_dist) if settings.web_dist else None

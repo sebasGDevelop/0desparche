@@ -8,7 +8,10 @@ import type {
   PartnerBooking,
   PartnerSummary,
   PlanCard,
+  ManagedPlan,
   PlanDetail,
+  PlanInput,
+  PlanStatus,
   Recommendation,
   RecommendQuery,
   RegisterInput,
@@ -65,7 +68,10 @@ interface LCommission {
   status: "pendiente" | "pagada";
 }
 
+type LPlan = Experience & { status: PlanStatus };
+
 interface Db {
+  plans: LPlan[];
   version: number;
   seq: number;
   users: LUser[];
@@ -77,7 +83,7 @@ interface Db {
   events: { user_id: number | null; kind: string; data: unknown; at: string }[];
 }
 
-const KEY = "0desparche:demo:v2";
+const KEY = "0desparche:demo:v3";
 const NO_SHOW_PENALTY = 20;
 const NO_SHOW_LIMIT = 3;
 const ZONES: Record<string, string[]> = {
@@ -100,6 +106,7 @@ export const REWARDS = [
 export const DEMO = {
   user: { email: "camila@0desparche.co", password: "desparche123" },
   partner: { email: "laura@barrovivo.co", password: "aliado123" },
+  admin: { email: "admin@0desparche.co", password: "admin123" },
 };
 
 const ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -139,7 +146,7 @@ function writeStore(db: Db) {
 }
 
 async function seedDb(): Promise<Db> {
-  const db: Db = { version: 1, seq: 1, users: [], bookings: [], reviews: [], favorites: [], coupons: [], commissions: [], events: [] };
+  const db: Db = { plans: EXPERIENCES.map((e) => ({ ...e, status: "publicado" as PlanStatus })), version: 1, seq: 1, users: [], bookings: [], reviews: [], favorites: [], coupons: [], commissions: [], events: [] };
   const next = () => db.seq++;
   const now = bogotaNow().toISOString();
   const addUser = async (name: string, email: string, password: string, referral: string, extra: Partial<LUser> = {}) => {
@@ -164,6 +171,7 @@ async function seedDb(): Promise<Db> {
     role: "partner",
     establishment_id: PLACES.find((p) => p.key === "barro-vivo")!.id,
   });
+  await addUser("Equipo 0desparche", DEMO.admin.email, DEMO.admin.password, "EQUIPO", { role: "admin" });
   const reviewers = new Map<string, LUser>();
   for (const [index, [slug, rating, author, comment]] of SEED_REVIEWS.entries()) {
     if (!reviewers.has(author)) {
@@ -232,6 +240,60 @@ async function seedDb(): Promise<Db> {
   return db;
 }
 
+const COVERS: Record<string, string> = {
+  Talleres: "terracota",
+  Cafés: "cafe",
+  Comida: "amarillo",
+  Cultura: "mural",
+  Juegos: "noche",
+  "Aire libre": "bosque",
+  Deporte: "rojo",
+  Baile: "rojo",
+  Bienestar: "crema",
+};
+
+function slugify(text: string): string {
+  const plain = text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  return plain.replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 100) || "plan";
+}
+
+function checkPlan(input: PlanInput) {
+  if (input.title.trim().length < 3) fail("Ponle un nombre al plan");
+  if (input.min_people > input.max_people) fail("El mínimo de personas no puede ser mayor que el máximo");
+  if (!input.times.length || input.times.some((t) => !/^\d{2}:\d{2}$/.test(t))) fail("Escribe las horas como 15:00");
+  if (!input.weekdays.length) fail("Elige al menos un día");
+  if (!input.companions.length) fail("Elige con quién se disfruta");
+  if (input.promo_percent < 0 || input.promo_percent > 70) fail("La promo va de 0 a 70 %");
+}
+
+function managed(e: LPlan): ManagedPlan {
+  return {
+    id: e.id,
+    slug: e.slug,
+    status: e.status,
+    place: e.place.name,
+    zone: e.place.zone,
+    cover: e.cover,
+    title: e.title,
+    tagline: e.tagline,
+    description: e.description,
+    category: e.category,
+    vibe: e.vibe,
+    effort: e.effort,
+    companions: e.companions,
+    includes: e.includes,
+    price: e.price,
+    duration_min: e.duration_min,
+    capacity: e.capacity,
+    min_people: e.min_people,
+    max_people: e.max_people,
+    times: e.times,
+    weekdays: e.weekdays,
+    promo_percent: e.promo_percent,
+    promo_label: e.promo_label,
+  };
+}
+
 export function resetDemo() {
   try {
     localStorage.removeItem(KEY);
@@ -242,11 +304,14 @@ export function resetDemo() {
 
 export function localApi(): Api {
   let cache: Db | null = null;
+  let ALL: LPlan[] = [];
+  const live = () => ALL.filter((e) => e.status === "publicado");
 
   async function load(): Promise<Db> {
     if (cache) return cache;
     cache = readStore() ?? (await seedDb());
     writeStore(cache);
+    ALL = cache.plans;
     return cache;
   }
 
@@ -292,7 +357,7 @@ export function localApi(): Api {
   }
 
   function bySlug(slug: string): Experience {
-    return EXPERIENCES.find((e) => e.slug === slug) ?? fail("Ese plan no existe o ya no está disponible", 404);
+    return live().find((e) => e.slug === slug) ?? fail("Ese plan no existe o ya no está disponible", 404);
   }
 
   function slots(db: Db, exp: Experience, day: string): Availability {
@@ -335,7 +400,7 @@ export function localApi(): Api {
   }
 
   function bookingOut(db: Db, b: LBooking): Booking {
-    const exp = EXPERIENCES.find((e) => e.id === b.experience_id)!;
+    const exp = ALL.find((e) => e.id === b.experience_id)!;
     const reviewed = db.reviews.some((r) => r.booking_id === b.id);
     return {
       id: b.id,
@@ -380,13 +445,13 @@ export function localApi(): Api {
     };
     db.bookings
       .filter((b) => b.user_id === id && b.status !== "cancelada")
-      .forEach((b) => add(EXPERIENCES.find((e) => e.id === b.experience_id)?.category, 0.3));
+      .forEach((b) => add(ALL.find((e) => e.id === b.experience_id)?.category, 0.3));
     db.events
       .filter((ev) => ev.user_id === id && ev.kind === "vista_plan")
       .slice(-60)
       .forEach((ev) => {
         const slug = (ev.data as { plan?: string }).plan;
-        add(EXPERIENCES.find((e) => e.slug === slug)?.category, 0.1);
+        add(ALL.find((e) => e.slug === slug)?.category, 0.1);
       });
     return likes;
   }
@@ -400,7 +465,7 @@ export function localApi(): Api {
 
     async plans() {
       const db = await load();
-      return EXPERIENCES.map((e) => card(db, e));
+      return live().map((e) => card(db, e));
     },
 
     async recommend(q: RecommendQuery): Promise<Recommendation> {
@@ -417,7 +482,7 @@ export function localApi(): Api {
         }
       } else days = Array.from({ length: 7 }, (_, i) => addDays(t, i));
       const limit = BUDGETS[q.presupuesto];
-      const open = EXPERIENCES.filter((e) => isOpen(db, e, days));
+      const open = live().filter((e) => isOpen(db, e, days));
       const fits = (e: Experience, strict: boolean, stretch: number) => {
         if (limit !== undefined && finalPrice(e) > limit * stretch) return false;
         if (strict && q.con !== "cualquiera" && !e.companions.includes(q.con)) return false;
@@ -444,7 +509,7 @@ export function localApi(): Api {
       }
       if (picked.length < 3 && q.cuando === "hoy") {
         const week = Array.from({ length: 7 }, (_, i) => addDays(t, i));
-        picked = picked.concat(EXPERIENCES.filter((e) => !picked.includes(e) && isOpen(db, e, week) && fits(e, false, 1.4)));
+        picked = picked.concat(live().filter((e) => !picked.includes(e) && isOpen(db, e, week) && fits(e, false, 1.4)));
         relaxed = true;
         note = "Para hoy quedan pocos cupos, así que te mostramos también planes de esta semana";
       }
@@ -533,7 +598,7 @@ export function localApi(): Api {
     async book(input: BookingInput) {
       const user = await currentUser();
       return mutate((db) => {
-        const exp = EXPERIENCES.find((e) => e.id === input.experience_id) ?? fail("Ese plan no existe o ya no está disponible", 404);
+        const exp = live().find((e) => e.id === input.experience_id) ?? fail("Ese plan no existe o ya no está disponible", 404);
         if (input.people < exp.min_people || input.people > exp.max_people) {
           fail(`Este plan es para ${exp.min_people} a ${exp.max_people} personas`);
         }
@@ -652,7 +717,7 @@ export function localApi(): Api {
         autorizacion_datos: user.consent_at,
         reservas: db.bookings
           .filter((b) => b.user_id === user.id)
-          .map((b) => ({ codigo: b.code, plan: EXPERIENCES.find((e) => e.id === b.experience_id)?.title, dia: b.day, hora: b.time, personas: b.people, total: b.total, estado: b.status })),
+          .map((b) => ({ codigo: b.code, plan: ALL.find((e) => e.id === b.experience_id)?.title, dia: b.day, hora: b.time, personas: b.people, total: b.total, estado: b.status })),
         resenas: db.reviews.filter((r) => r.user_id === user.id).map((r) => ({ plan_id: r.experience_id, calificacion: r.rating, comentario: r.comment })),
         favoritos: db.favorites.filter((f) => f.user_id === user.id).map((f) => f.experience_id),
       };
@@ -675,14 +740,14 @@ export function localApi(): Api {
       if (user.role !== "partner" || !user.establishment_id) fail("Esta sección es solo para aliados", 403);
       const db = await load();
       const place = PLACES.find((p) => p.id === user.establishment_id)!;
-      const ids = new Set(EXPERIENCES.filter((e) => e.place.id === place.id).map((e) => e.id));
+      const ids = new Set(ALL.filter((e) => e.place.id === place.id).map((e) => e.id));
       const list = db.bookings
         .filter((b) => ids.has(b.experience_id))
         .sort((a, b) => `${a.day}${a.time}`.localeCompare(`${b.day}${b.time}`));
       const row = (b: LBooking) => ({
         code: b.code,
         guest: db.users.find((u) => u.id === b.user_id)?.name ?? "Cliente",
-        experience: EXPERIENCES.find((e) => e.id === b.experience_id)!.title,
+        experience: ALL.find((e) => e.id === b.experience_id)!.title,
         day: b.day,
         time: b.time,
         people: b.people,
@@ -713,7 +778,7 @@ export function localApi(): Api {
       return mutate((db) => {
         const place = PLACES.find((p) => p.id === user.establishment_id)!;
         const booking = db.bookings.find((b) => b.code === value.trim().toUpperCase());
-        const exp = booking ? EXPERIENCES.find((e) => e.id === booking.experience_id) : undefined;
+        const exp = booking ? ALL.find((e) => e.id === booking.experience_id) : undefined;
         if (!booking || !exp || exp.place.id !== place.id) fail("Ese código no corresponde a una reserva de tu negocio", 404);
         if (booking.status === "asistida") fail("Esta reserva ya estaba registrada como asistida", 409);
         if (booking.status === "cancelada") fail("Esta reserva fue cancelada por el cliente", 409);
@@ -736,7 +801,7 @@ export function localApi(): Api {
       return mutate((db) => {
         const place = PLACES.find((p) => p.id === user.establishment_id)!;
         const booking = db.bookings.find((b) => b.code === value.trim().toUpperCase());
-        const exp = booking ? EXPERIENCES.find((e) => e.id === booking.experience_id) : undefined;
+        const exp = booking ? ALL.find((e) => e.id === booking.experience_id) : undefined;
         if (!booking || !exp || exp.place.id !== place.id) fail("Ese código no corresponde a una reserva de tu negocio", 404);
         if (booking.status !== "confirmada") fail("Solo puedes marcar reservas confirmadas", 409);
         if (booking.day > today()) fail("Esta reserva todavía no ha pasado", 409);
@@ -754,6 +819,52 @@ export function localApi(): Api {
           total: booking.total,
           status: booking.status,
         };
+      });
+    },
+
+    async myPlans(): Promise<ManagedPlan[]> {
+      const user = await currentUser();
+      if (user.role !== "partner" || !user.establishment_id) fail("Esta sección es solo para aliados", 403);
+      await load();
+      return ALL.filter((e) => e.place.id === user.establishment_id).map(managed);
+    },
+
+    async savePlan(id, input): Promise<ManagedPlan> {
+      const user = await currentUser();
+      if (user.role !== "partner" || !user.establishment_id) fail("Esta sección es solo para aliados", 403);
+      checkPlan(input);
+      return mutate((db) => {
+        if (id !== null) {
+          const exp = db.plans.find((e) => e.id === id && e.place.id === user.establishment_id);
+          if (!exp) fail("Ese plan no es de tu negocio", 404);
+          Object.assign(exp, input);
+          return managed(exp);
+        }
+        const place = PLACES.find((p) => p.id === user.establishment_id)!;
+        const base = slugify(input.title);
+        let slug = base;
+        for (let n = 2; db.plans.some((e) => e.slug === slug); n++) slug = `${base}-${n}`;
+        const exp: LPlan = { ...input, id: Math.max(...db.plans.map((e) => e.id)) + 1, slug, place, cover: COVERS[input.category] ?? "crema", status: "pendiente" };
+        db.plans.push(exp);
+        return managed(exp);
+      });
+    },
+
+    async adminPlans(): Promise<ManagedPlan[]> {
+      const user = await currentUser();
+      if (user.role !== "admin") fail("Esta sección es solo para el equipo de 0desparche", 403);
+      await load();
+      const order: Record<string, number> = { pendiente: 0, publicado: 1, oculto: 2 };
+      return ALL.map(managed).sort((a, b) => order[a.status] - order[b.status]);
+    },
+
+    async setPlanStatus(id, status): Promise<ManagedPlan> {
+      const user = await currentUser();
+      if (user.role !== "admin") fail("Esta sección es solo para el equipo de 0desparche", 403);
+      return mutate((db) => {
+        const exp = db.plans.find((e) => e.id === id) ?? fail("Ese plan no existe", 404);
+        exp.status = status;
+        return managed(exp);
       });
     },
 

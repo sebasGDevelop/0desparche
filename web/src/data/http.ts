@@ -48,6 +48,10 @@ export function httpApi(base: string): Api {
     partnerSummary: () => get("/api/aliado/resumen"),
     checkin: (code) => send("POST", "/api/aliado/asistencia", { code }),
     noShow: (code) => send("POST", "/api/aliado/inasistencia", { code }),
+    myPlans: () => get("/api/aliado/planes"),
+    savePlan: (id, input) => (id === null ? send("POST", "/api/aliado/planes", input) : send("PUT", `/api/aliado/planes/${id}`, input)),
+    adminPlans: () => get("/api/admin/planes"),
+    setPlanStatus: (id, status) => send("PUT", `/api/admin/planes/${id}/estado`, { status }),
     track: (kind, data = {}) => send<void>("POST", "/api/eventos", { kind, data }).catch(() => undefined),
   };
 }
