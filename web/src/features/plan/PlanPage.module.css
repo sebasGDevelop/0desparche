@@ -338,3 +338,7 @@
     min-height: 54px;
   }
 }
+
+.facts div:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}

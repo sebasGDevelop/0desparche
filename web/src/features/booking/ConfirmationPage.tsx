@@ -16,6 +16,7 @@ const STATUS: Record<string, string> = {
   confirmada: "Confirmada",
   asistida: "Ya asististe",
   cancelada: "Cancelada",
+  no_asistio: "No llegaste",
 };
 
 export function ConfirmationPage() {

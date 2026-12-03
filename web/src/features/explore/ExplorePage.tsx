@@ -2,7 +2,7 @@ import { List, Map as MapIcon, Search, SlidersHorizontal, X } from "lucide-react
 import { lazy, Suspense, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { usePlans } from "@/app/queries";
-import { CATEGORIES, PRICE_FILTERS, VIBES } from "@/domain/options";
+import { CATEGORIES, EFFORT_OPTIONS, PRICE_FILTERS, VIBES } from "@/domain/options";
 import { Button } from "@/ui/Button";
 import { ChoiceGroup } from "@/ui/Choice";
 import { PlanCard } from "@/ui/PlanCard";
@@ -24,6 +24,7 @@ export function ExplorePage() {
   const zone = params.get("zona");
   const maxPrice = params.get("precio") ? Number(params.get("precio")) : null;
   const vibe = params.get("ambiente");
+  const effort = params.get("esfuerzo");
   const view = params.get("vista") === "mapa" ? "mapa" : "lista";
 
   const set = (key: string, value: string | null) => {
@@ -42,12 +43,13 @@ export function ExplorePage() {
       if (zone && p.zone !== zone) return false;
       if (maxPrice && p.final_price > maxPrice) return false;
       if (vibe && p.vibe !== vibe) return false;
+      if (effort && p.effort !== effort) return false;
       if (text && !normalize(`${p.title} ${p.tagline} ${p.category} ${p.zone} ${p.place}`).includes(text)) return false;
       return true;
     });
-  }, [data, q, category, zone, maxPrice, vibe]);
+  }, [data, q, category, zone, maxPrice, vibe, effort]);
 
-  const active = [category, zone, maxPrice, vibe].filter(Boolean).length;
+  const active = [category, zone, maxPrice, vibe, effort].filter(Boolean).length;
 
   return (
     <main className="page">
@@ -105,6 +107,7 @@ export function ExplorePage() {
         <div className={styles.more}>
           <ChoiceGroup<number> legend="Precio por persona" small allowClear options={PRICE_FILTERS} value={maxPrice} onChange={(v) => set("precio", String(v))} />
           <ChoiceGroup<string> legend="Ambiente" small allowClear options={VIBES} value={vibe} onChange={(v) => set("ambiente", v)} />
+          <ChoiceGroup<string> legend="Esfuerzo físico" small allowClear options={EFFORT_OPTIONS} value={effort} onChange={(v) => set("esfuerzo", v)} />
           <ChoiceGroup<string> legend="Zona" small allowClear options={zones.map((z) => ({ value: z, label: z }))} value={zone} onChange={(v) => set("zona", v)} />
         </div>
       )}

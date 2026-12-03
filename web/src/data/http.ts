@@ -28,7 +28,7 @@ export function httpApi(base: string): Api {
   return {
     mode: "nube",
     plans: () => get("/api/planes"),
-    recommend: (q) => get(`/api/planes/recomendados?cuando=${q.cuando}&con=${q.con}&presupuesto=${q.presupuesto}`),
+    recommend: (q) => get(`/api/planes/recomendados?cuando=${q.cuando}&con=${q.con}&presupuesto=${q.presupuesto}&donde=${q.donde ?? "cualquiera"}`),
     plan: (slug) => get(`/api/planes/${slug}`),
     availability: (slug, day) => get(`/api/planes/${slug}/disponibilidad?dia=${day}`),
     register: (input) => send("POST", "/api/auth/registro", input),
@@ -47,6 +47,7 @@ export function httpApi(base: string): Api {
     erase: () => send("DELETE", "/api/yo"),
     partnerSummary: () => get("/api/aliado/resumen"),
     checkin: (code) => send("POST", "/api/aliado/asistencia", { code }),
+    noShow: (code) => send("POST", "/api/aliado/inasistencia", { code }),
     track: (kind, data = {}) => send<void>("POST", "/api/eventos", { kind, data }).catch(() => undefined),
   };
 }

@@ -1,10 +1,11 @@
-import { ArrowLeft, BadgeCheck, CalendarCheck, Check, Clock, MapPin, Share2, Users } from "lucide-react";
+import { Activity, ArrowLeft, BadgeCheck, CalendarCheck, Check, Clock, MapPin, Share2, Users } from "lucide-react";
 import { useEffect } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { usePlan } from "@/app/queries";
 import { useToast } from "@/app/toast";
 import { api } from "@/data";
 import { duration, price } from "@/domain/format";
+import { EFFORT_LABEL } from "@/domain/options";
 import { COMPANION_LABEL } from "@/domain/options";
 import { ButtonLink } from "@/ui/Button";
 import { Cover } from "@/ui/Cover";
@@ -111,6 +112,13 @@ export function PlanPage() {
                 Duración
               </dt>
               <dd>{duration(plan.duration_min)}</dd>
+            </div>
+            <div>
+              <dt>
+                <Activity size={18} aria-hidden />
+                Esfuerzo
+              </dt>
+              <dd>{EFFORT_LABEL[plan.effort] ?? "Suave"}</dd>
             </div>
             <div>
               <dt>

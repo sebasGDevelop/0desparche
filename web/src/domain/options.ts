@@ -1,4 +1,4 @@
-import type { Budget, CompanyChoice, When } from "./types";
+import type { Budget, CompanyChoice, Effort, When, Where } from "./types";
 
 export const WHEN_OPTIONS: { value: When; label: string }[] = [
   { value: "hoy", label: "Hoy" },
@@ -19,6 +19,22 @@ export const BUDGET_OPTIONS: { value: Budget; label: string }[] = [
   { value: "100", label: "Hasta $100 mil" },
   { value: "libre", label: "Lo que sea" },
 ];
+
+export const WHERE_OPTIONS: { value: Where; label: string }[] = [
+  { value: "cualquiera", label: "Donde sea" },
+  { value: "chapinero", label: "Chapinero" },
+  { value: "teusaquillo", label: "Teusaquillo" },
+  { value: "centro", label: "Centro" },
+  { value: "usaquen", label: "Usaquén" },
+];
+
+export const EFFORT_OPTIONS: { value: Effort; label: string }[] = [
+  { value: "bajo", label: "Suave" },
+  { value: "medio", label: "Moderado" },
+  { value: "alto", label: "Exigente" },
+];
+
+export const EFFORT_LABEL: Record<Effort, string> = { bajo: "Suave", medio: "Moderado", alto: "Exigente" };
 
 export const CATEGORIES = ["Talleres", "Cafés", "Comida", "Cultura", "Juegos", "Aire libre", "Deporte", "Baile", "Bienestar"];
 

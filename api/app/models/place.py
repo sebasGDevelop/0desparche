@@ -31,6 +31,8 @@ class Experience(Base):
     description: Mapped[str] = mapped_column(Text)
     category: Mapped[str] = mapped_column(String(40), index=True)
     vibe: Mapped[str] = mapped_column(String(40))
+    effort: Mapped[str] = mapped_column(String(10), default="bajo")
+    status: Mapped[str] = mapped_column(String(12), default="publicado", index=True)
     companions: Mapped[list[str]] = mapped_column(JSON, default=list)
     includes: Mapped[list[str]] = mapped_column(JSON, default=list)
     price: Mapped[int] = mapped_column(Integer)

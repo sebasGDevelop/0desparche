@@ -4,8 +4,8 @@ import { Link, useNavigate } from "react-router-dom";
 import { usePlans } from "@/app/queries";
 import { useSession } from "@/app/session";
 import { firstName } from "@/domain/format";
-import { BUDGET_OPTIONS, COMPANY_OPTIONS, WHEN_OPTIONS } from "@/domain/options";
-import type { Budget, CompanyChoice, RecommendQuery, When } from "@/domain/types";
+import { BUDGET_OPTIONS, COMPANY_OPTIONS, WHEN_OPTIONS, WHERE_OPTIONS } from "@/domain/options";
+import type { Budget, CompanyChoice, RecommendQuery, When, Where } from "@/domain/types";
 import { Button } from "@/ui/Button";
 import { ChoiceGroup } from "@/ui/Choice";
 import { MASCOT, propFor } from "@/ui/props3d";
@@ -17,15 +17,15 @@ const KEY = "0desparche:respuestas";
 function saved(): RecommendQuery {
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw) return JSON.parse(raw) as RecommendQuery;
+    if (raw) return { donde: "cualquiera", ...(JSON.parse(raw) as RecommendQuery) };
   } catch {
-    return { cuando: "semana", con: "parche", presupuesto: "60" };
+    return { cuando: "semana", con: "parche", presupuesto: "60", donde: "cualquiera" };
   }
-  return { cuando: "semana", con: "parche", presupuesto: "60" };
+  return { cuando: "semana", con: "parche", presupuesto: "60", donde: "cualquiera" };
 }
 
 export function toSearch(q: RecommendQuery): string {
-  return new URLSearchParams({ cuando: q.cuando, con: q.con, presupuesto: q.presupuesto }).toString();
+  return new URLSearchParams({ cuando: q.cuando, con: q.con, presupuesto: q.presupuesto, donde: q.donde ?? "cualquiera" }).toString();
 }
 
 export function TodayPage() {
@@ -70,6 +70,7 @@ export function TodayPage() {
                 <ChoiceGroup<When> legend="¿Cuándo?" options={WHEN_OPTIONS} value={answers.cuando} onChange={update("cuando")} />
                 <ChoiceGroup<CompanyChoice> legend="¿Con quién?" options={COMPANY_OPTIONS} value={answers.con} onChange={update("con")} />
                 <ChoiceGroup<Budget> legend="¿Cuánto por persona?" options={BUDGET_OPTIONS} value={answers.presupuesto} onChange={update("presupuesto")} />
+                <ChoiceGroup<Where> legend="¿Por dónde?" options={WHERE_OPTIONS} value={answers.donde ?? "cualquiera"} onChange={update("donde")} />
                 <div className={styles.actions}>
                   <Button type="submit" icon={<ArrowRight size={20} aria-hidden />} className={styles.cta}>
                     Ver mis planes
