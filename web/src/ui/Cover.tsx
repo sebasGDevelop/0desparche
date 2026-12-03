@@ -1,53 +1,42 @@
-import { Brush, Coffee, Dices, Flower2, Landmark, Mountain, Music, Trees, UtensilsCrossed, type LucideIcon } from "lucide-react";
 import type { CSSProperties } from "react";
+import { propFor } from "./props3d";
 import styles from "./Cover.module.css";
 
 const PALETTE: Record<string, [string, string]> = {
-  terracota: ["#e8835f", "#fff1e8"],
-  cafe: ["#6b4a3a", "#f6dcc3"],
+  terracota: ["#f08a62", "#ffe2d2"],
+  cafe: ["#7a5240", "#f6dcc3"],
   noche: ["#1e242b", "#ffd166"],
-  bosque: ["#2f5d50", "#d4ecdb"],
+  bosque: ["#2f5d50", "#c9f0d6"],
   rojo: ["#e61919", "#ffd166"],
-  mural: ["#6d45c9", "#ffd166"],
-  amarillo: ["#ffd166", "#1e242b"],
-  crema: ["#f3e9dc", "#e61919"],
-  verde: ["#5f8f5c", "#f2f7e8"],
+  mural: ["#5b37b8", "#ffd166"],
+  amarillo: ["#ffd166", "#fff7e0"],
+  crema: ["#f1e4d3", "#ffffff"],
+  verde: ["#5f8f5c", "#e6f7d9"],
   grafito: ["#39424e", "#ffd166"],
-};
-
-const ICONS: Record<string, LucideIcon> = {
-  Talleres: Brush,
-  "Cafés": Coffee,
-  Comida: UtensilsCrossed,
-  Cultura: Landmark,
-  Juegos: Dices,
-  "Aire libre": Trees,
-  Deporte: Mountain,
-  Baile: Music,
-  Bienestar: Flower2,
 };
 
 interface Props {
   cover: string;
   category: string;
+  slug?: string;
   photo?: string;
   className?: string;
   alt?: string;
+  pop?: boolean;
 }
 
-export function Cover({ cover, category, photo, className, alt = "" }: Props) {
-  const [bg, fg] = PALETTE[cover] ?? PALETTE.grafito;
-  const Icon = ICONS[category] ?? Landmark;
-  const style = { "--bg-c": bg, "--fg-c": fg } as CSSProperties;
+export function Cover({ cover, category, slug, photo, className, alt = "", pop }: Props) {
+  const [bg, glow] = PALETTE[cover] ?? PALETTE.grafito;
+  const style = { "--bg-c": bg, "--glow-c": glow } as CSSProperties;
   return (
-    <div className={[styles.cover, className].filter(Boolean).join(" ")} style={style} role={photo ? undefined : "presentation"}>
+    <div className={[styles.cover, pop && styles.pop, className].filter(Boolean).join(" ")} style={style} role={photo ? undefined : "presentation"}>
       {photo ? (
         <img className={styles.photo} src={photo} alt={alt} loading="lazy" />
       ) : (
         <>
-          <span className={styles.disc} />
-          <span className={styles.bar} />
-          <Icon className={styles.icon} strokeWidth={1.6} aria-hidden />
+          <span className={styles.stage} aria-hidden />
+          <span className={styles.floor} aria-hidden />
+          <img className={styles.prop} src={propFor(slug, category)} alt="" loading="lazy" decoding="async" draggable={false} />
         </>
       )}
     </div>

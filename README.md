@@ -100,4 +100,5 @@ GitHub Actions corre todo en cada push.
 - Tipografías Bricolage Grotesque y Figtree con licencia SIL Open Font License, vía Fontsource.
 - Íconos de Lucide con licencia ISC.
 - Mapas de OpenStreetMap (ODbL) con estilo de CARTO.
+- Los objetos 3D y la mascota son originales del proyecto, modelados con Three.js (MIT) y publicados bajo la misma licencia MIT.
 - Los negocios, personas y reseñas de la demo son ficticios.

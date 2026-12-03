@@ -1,4 +1,4 @@
-import "@fontsource-variable/bricolage-grotesque";
+import "@fontsource-variable/bricolage-grotesque/wdth.css";
 import "@fontsource-variable/figtree";
 import "@/styles/base.css";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";

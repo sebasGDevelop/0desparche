@@ -77,7 +77,7 @@ export function PlanPage() {
       <div className={styles.layout}>
         <article className={styles.main}>
           <div className={styles.hero}>
-            <Cover cover={plan.cover} category={plan.category} photo={plan.photo} className={styles.cover} alt={plan.title} />
+            <Cover cover={plan.cover} category={plan.category} slug={plan.slug} photo={plan.photo} className={styles.cover} alt={plan.title} />
             <div className={styles.heroActions}>
               <button className={styles.round} onClick={() => sharePlan(plan.title, url, (t) => toast.show(t)).then(() => api.track("compartir", { plan: plan.slug }))} aria-label="Compartir plan">
                 <Share2 size={20} aria-hidden />

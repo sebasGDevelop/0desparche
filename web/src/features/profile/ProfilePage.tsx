@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Copy, Download, Gift, Heart, LogOut, Share2, ShieldCheck, Store, Trash2 } from "lucide-react";
+import { Copy, Download, Heart, LogOut, Share2, ShieldCheck, Store, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import { keys, useFavorites, usePlans, useRewards } from "@/app/queries";
@@ -11,6 +11,7 @@ import { AuthForm } from "@/features/auth/AuthForm";
 import { Button } from "@/ui/Button";
 import { Confirm } from "@/ui/Confirm";
 import { PlanCard } from "@/ui/PlanCard";
+import { MASCOT } from "@/ui/props3d";
 import { Empty } from "@/ui/States";
 import styles from "./ProfilePage.module.css";
 
@@ -127,7 +128,7 @@ export function ProfilePage() {
               <p>¡Ya puedes canjear beneficios!</p>
             )}
           </div>
-          <Gift size={40} aria-hidden className={styles.gift} />
+          <img src={MASCOT} alt="" aria-hidden className={styles.gift} />
         </div>
         <div className={styles.bar} role="progressbar" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100} aria-label="Progreso al siguiente beneficio">
           <span style={{ width: `${progress}%` }} />

@@ -28,12 +28,15 @@
 }
 
 .points {
-  background: var(--ink);
+  background:
+    radial-gradient(55% 90% at 85% 0%, rgb(255 209 102 / 28%) 0%, transparent 70%),
+    radial-gradient(50% 80% at 0% 100%, rgb(230 25 25 / 28%) 0%, transparent 70%),
+    var(--ink);
   color: #fff;
   border-radius: var(--r-lg);
   padding: 22px;
   position: relative;
-  overflow: hidden;
+  margin-top: 28px;
 }
 
 .pointsTop {
@@ -44,7 +47,8 @@
 
 .big {
   font-family: var(--font-display);
-  font-size: 3rem;
+  font-stretch: 75%;
+  font-size: 4rem;
   font-weight: 800;
   line-height: 1;
   color: var(--yellow);
@@ -55,8 +59,13 @@
 }
 
 .gift {
-  color: var(--yellow);
   flex-shrink: 0;
+  width: 92px;
+  height: auto;
+  margin-top: -64px;
+  margin-right: -4px;
+  transform: rotate(10deg);
+  filter: drop-shadow(0 14px 18px rgb(0 0 0 / 45%));
 }
 
 .bar {

@@ -9,6 +9,7 @@ import { Button, ButtonLink } from "@/ui/Button";
 import { Empty, ErrorBox, Skeleton } from "@/ui/States";
 import { downloadIcs } from "./calendar";
 import { Qr, qrValue } from "./Qr";
+import { MASCOT } from "@/ui/props3d";
 import styles from "./ConfirmationPage.module.css";
 
 const STATUS: Record<string, string> = {
@@ -51,8 +52,11 @@ export function ConfirmationPage() {
     <main className={`page ${styles.page}`}>
       {fresh ? (
         <header className={styles.head}>
-          <span className={styles.check} aria-hidden>
-            <Check size={34} strokeWidth={3} />
+          <span className={styles.celebrate} aria-hidden>
+            <img src={MASCOT} alt="" />
+            <span className={styles.check}>
+              <Check size={26} strokeWidth={3} />
+            </span>
           </span>
           <h1>¡Plan reservado!</h1>
           <p className="muted">Muestra este QR al llegar. También lo tienes guardado en Mis planes.</p>
