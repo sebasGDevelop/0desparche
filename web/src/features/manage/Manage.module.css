@@ -121,3 +121,27 @@
   cursor: pointer;
   font-size: 0.9375rem;
 }
+
+.dHead {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 1.0625rem;
+}
+
+.count {
+  min-width: 24px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: var(--r-pill);
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  font-size: 0.8125rem;
+  display: inline-grid;
+  place-items: center;
+}
+
+.newBtn {
+  margin-bottom: 12px;
+}

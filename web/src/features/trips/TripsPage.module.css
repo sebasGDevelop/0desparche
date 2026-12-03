@@ -51,34 +51,25 @@
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr));
 }
 
-.item {
+.sum {
   display: flex;
-  gap: 14px;
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: var(--r-lg);
-  padding: 12px;
+  align-items: center;
+  gap: 12px;
 }
 
 .thumb {
-  width: 92px;
-  min-height: 92px;
+  width: 56px;
+  height: 56px;
+  min-height: 56px;
   border-radius: var(--r-md);
   flex-shrink: 0;
 }
 
-.body {
-  flex: 1;
-  min-width: 0;
+.sumText {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-}
-
-.row {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
+  gap: 4px;
+  min-width: 0;
   align-items: flex-start;
 }
 
@@ -86,8 +77,16 @@
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 1.0625rem;
-  text-decoration: none;
   line-height: 1.2;
+}
+
+.when {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.875rem;
+  font-weight: 800;
+  color: var(--red-strong);
 }
 
 .status {
@@ -98,13 +97,13 @@
   white-space: nowrap;
 }
 
-.confirmada {
+.asistida {
   background: var(--ok-soft);
   color: var(--ok);
 }
 
-.asistida {
-  background: var(--yellow-soft);
+.porResenar {
+  background: var(--yellow);
 }
 
 .cancelada,
@@ -113,17 +112,53 @@
   color: var(--ink-3);
 }
 
-.meta {
-  color: var(--ink-2);
-  font-size: 0.9375rem;
+.facts {
+  margin: 0;
+  display: grid;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.facts div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.facts dt {
+  color: var(--ink-3);
+  font-weight: 600;
+}
+
+.facts dd {
+  margin: 0;
+  font-weight: 700;
+  text-align: right;
+}
+
+.soft {
+  color: var(--ink-3);
+  font-weight: 500;
 }
 
 .actions {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
-  margin-top: 10px;
+  margin-top: 14px;
   align-items: center;
+}
+
+.cancel {
+  background: none;
+  border: 0;
+  font: inherit;
+  font-weight: 700;
+  color: var(--red-strong);
+  text-decoration: underline;
+  cursor: pointer;
+  min-height: 44px;
+  padding: 0 4px;
 }
 
 .note {

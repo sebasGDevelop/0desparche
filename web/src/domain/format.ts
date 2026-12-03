@@ -1,4 +1,4 @@
-import { addDays, today } from "./clock";
+import { addDays, startsInHours, today } from "./clock";
 
 const money = new Intl.NumberFormat("es-CO", { maximumFractionDigits: 0 });
 
@@ -53,4 +53,14 @@ export function peopleLabel(count: number): string {
 
 export function firstName(name: string): string {
   return name.split(" ")[0] ?? name;
+}
+
+export function untilLabel(day: string, time: string): string {
+  const hours = startsInHours(day, time);
+  if (hours <= 0) return hours > -2 ? "Es ahora" : day === today() ? "Era hoy" : "Ya pasó";
+  if (hours < 1) return `Faltan ${Math.max(1, Math.round(hours * 60))} min`;
+  if (day === today()) return `Faltan ${Math.round(hours)} h`;
+  if (day === addDays(today(), 1)) return "Mañana";
+  const days = Math.round((Date.parse(`${day}T00:00:00Z`) - Date.parse(`${today()}T00:00:00Z`)) / 86_400_000);
+  return `En ${days} días`;
 }

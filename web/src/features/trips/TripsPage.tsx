@@ -1,22 +1,36 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { CalendarDays, QrCode, Star, Ticket } from "lucide-react";
+import { CalendarDays, Clock3, QrCode, Star, Ticket, Users } from "lucide-react";
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import { keys, useBookings } from "@/app/queries";
 import { useSession } from "@/app/session";
 import { useToast } from "@/app/toast";
 import { api, ApiError } from "@/data";
 import { today } from "@/domain/clock";
-import { dayLabel, peopleLabel, price, timeLabel } from "@/domain/format";
+import { dayLabel, peopleLabel, price, timeLabel, untilLabel } from "@/domain/format";
 import type { Booking } from "@/domain/types";
 import { Button, ButtonLink } from "@/ui/Button";
 import { Confirm } from "@/ui/Confirm";
 import { Cover } from "@/ui/Cover";
+import { Disclosure } from "@/ui/Disclosure";
 import { Empty, ErrorBox, Skeleton } from "@/ui/States";
 import { ReviewSheet } from "./ReviewSheet";
 import styles from "./TripsPage.module.css";
 
 const STATUS: Record<string, string> = { confirmada: "Confirmada", asistida: "Asististe", cancelada: "Cancelada", no_asistio: "No llegaste" };
+
+async function splitBill(b: Booking, each: number, notify: (text: string) => void) {
+  const text = `Plan: ${b.experience.title}, ${dayLabel(b.day).toLowerCase()} a las ${timeLabel(b.time)}. Somos ${b.people} y cada uno pone ${price(each)}. Reserva ${b.code} en 0desparche`;
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: "Dividir la cuenta", text });
+      return;
+    } catch {
+      return;
+    }
+  }
+  window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+  notify("Abrimos WhatsApp para que lo mandes al grupo");
+}
 
 export function TripsPage() {
   const { user, askAuth, refresh } = useSession();
@@ -83,45 +97,79 @@ export function TripsPage() {
         />
       )}
       <ul className={styles.list}>
-        {list.map((b) => (
-          <li key={b.code} className={styles.item}>
-            <Cover cover={b.experience.cover} category={b.experience.category} slug={b.experience.slug} photo={b.experience.photo} className={styles.thumb} />
-            <div className={styles.body}>
-              <div className={styles.row}>
-                <Link to={`/plan/${b.experience.slug}`} className={styles.name}>
-                  {b.experience.title}
-                </Link>
-                <span className={`${styles.status} ${styles[b.status]}`}>{STATUS[b.status]}</span>
-              </div>
-              <p className={styles.meta}>
-                {dayLabel(b.day)} a las {timeLabel(b.time)}
-              </p>
-              <p className={styles.meta}>
-                {peopleLabel(b.people)} con total de {price(b.total)}
-              </p>
-              <div className={styles.actions}>
-                {b.status === "confirmada" && (
-                  <ButtonLink to={`/reserva/${b.code}`} small variant="dark" icon={<QrCode size={16} aria-hidden />}>
-                    Ver QR
-                  </ButtonLink>
-                )}
-                {b.status === "confirmada" &&
-                  (b.can_cancel ? (
-                    <Button small variant="secondary" onClick={() => setCancelling(b)}>
-                      Cancelar
+        {list.map((b) => {
+          const each = Math.round(b.total / b.people / 100) * 100;
+          return (
+            <li key={b.code}>
+              <Disclosure
+                summary={
+                  <span className={styles.sum}>
+                    <Cover cover={b.experience.cover} category={b.experience.category} slug={b.experience.slug} photo={b.experience.photo} className={styles.thumb} />
+                    <span className={styles.sumText}>
+                      <strong className={styles.name}>{b.experience.title}</strong>
+                      {b.status === "confirmada" ? (
+                        <span className={styles.when}>
+                          <Clock3 size={14} aria-hidden /> {untilLabel(b.day, b.time)}
+                        </span>
+                      ) : (
+                        <span className={`${styles.status} ${styles[b.can_review ? "porResenar" : b.status]}`}>{b.can_review ? "Por reseñar" : STATUS[b.status]}</span>
+                      )}
+                    </span>
+                  </span>
+                }
+              >
+                <dl className={styles.facts}>
+                  <div>
+                    <dt>Cuándo</dt>
+                    <dd>
+                      {dayLabel(b.day)}, {timeLabel(b.time)}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Total</dt>
+                    <dd>
+                      {price(b.total)} <span className={styles.soft}>({peopleLabel(b.people)})</span>
+                    </dd>
+                  </div>
+                  {b.people > 1 && (
+                    <div>
+                      <dt>Cada uno</dt>
+                      <dd>{price(each)}</dd>
+                    </div>
+                  )}
+                </dl>
+                <div className={styles.actions}>
+                  {b.status === "confirmada" && (
+                    <ButtonLink to={`/reserva/${b.code}`} small variant="dark" icon={<QrCode size={16} aria-hidden />}>
+                      Ver QR
+                    </ButtonLink>
+                  )}
+                  {b.status === "confirmada" && b.people > 1 && (
+                    <Button small variant="secondary" icon={<Users size={16} aria-hidden />} onClick={() => splitBill(b, each, (t) => toast.show(t))}>
+                      Dividir cuenta
                     </Button>
-                  ) : (
-                    <span className={styles.note}>Ya no se puede cancelar gratis</span>
-                  ))}
-                {b.can_review && (
-                  <Button small icon={<Star size={16} aria-hidden />} onClick={() => setReviewing(b)}>
-                    Dejar reseña
-                  </Button>
-                )}
-              </div>
-            </div>
-          </li>
-        ))}
+                  )}
+                  {b.can_review && (
+                    <Button small icon={<Star size={16} aria-hidden />} onClick={() => setReviewing(b)}>
+                      Dejar reseña
+                    </Button>
+                  )}
+                  <ButtonLink to={`/plan/${b.experience.slug}`} small variant="secondary">
+                    Ver plan
+                  </ButtonLink>
+                  {b.status === "confirmada" &&
+                    (b.can_cancel ? (
+                      <button className={styles.cancel} onClick={() => setCancelling(b)}>
+                        Cancelar reserva
+                      </button>
+                    ) : (
+                      <span className={styles.note}>Ya no se cancela gratis</span>
+                    ))}
+                </div>
+              </Disclosure>
+            </li>
+          );
+        })}
       </ul>
 
       <Confirm

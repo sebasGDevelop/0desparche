@@ -53,7 +53,7 @@ export function TodayPage() {
       <section className={styles.hero} aria-labelledby="titulo-hoy">
         <div className={styles.heroInner}>
           <div className={styles.ask}>
-            <p className={styles.kicker}>{user ? `Hola ${firstName(user.name)}, menos chat y más plan` : "Menos chat, más plan"}</p>
+            <p className={styles.kicker}>{user ? `Hola ${firstName(user.name)}, prohibido estar desparchado` : "Prohibido estar desparchado"}</p>
             <h1 id="titulo-hoy" className={styles.title}>
               ¿Qué hacemos <span className={styles.mark}>hoy</span>?
             </h1>

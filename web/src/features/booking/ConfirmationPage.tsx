@@ -3,7 +3,7 @@ import { useParams, useSearchParams } from "react-router-dom";
 import { useBooking } from "@/app/queries";
 import { useSession } from "@/app/session";
 import { useToast } from "@/app/toast";
-import { dayLabel, peopleLabel, price, timeLabel } from "@/domain/format";
+import { dayLabel, peopleLabel, price, timeLabel, untilLabel } from "@/domain/format";
 import { sharePlan } from "@/features/plan/PlanPage";
 import { Button, ButtonLink } from "@/ui/Button";
 import { Empty, ErrorBox, Skeleton } from "@/ui/States";
@@ -82,25 +82,24 @@ export function ConfirmationPage() {
         </div>
         <div className={styles.info}>
           <h2>{exp.title}</h2>
+          {booking.status === "confirmada" && <span className={styles.until}>{untilLabel(booking.day, booking.time)}</span>}
           <p className={styles.where}>
             <MapPin size={16} aria-hidden />
             {exp.place} en {exp.zone}
           </p>
           <dl className={styles.facts}>
             <div>
-              <dt>Día</dt>
-              <dd>{dayLabel(booking.day)}</dd>
-            </div>
-            <div>
-              <dt>Hora</dt>
-              <dd>{timeLabel(booking.time)}</dd>
+              <dt>Cuándo</dt>
+              <dd>
+                {dayLabel(booking.day)}, {timeLabel(booking.time)}
+              </dd>
             </div>
             <div>
               <dt>Personas</dt>
               <dd>{peopleLabel(booking.people)}</dd>
             </div>
             <div>
-              <dt>Pagas en el lugar</dt>
+              <dt>Pagas allá</dt>
               <dd>{price(booking.total)}</dd>
             </div>
           </dl>
@@ -109,18 +108,17 @@ export function ConfirmationPage() {
 
       <div className={styles.actions}>
         {booking.status === "confirmada" && (
-          <Button variant="dark" icon={<CalendarPlus size={20} aria-hidden />} onClick={() => downloadIcs(booking)}>
-            Agregar al calendario
+          <Button variant="secondary" small icon={<CalendarPlus size={18} aria-hidden />} onClick={() => downloadIcs(booking)}>
+            Calendario
           </Button>
         )}
-        <Button variant="secondary" icon={<Share2 size={20} aria-hidden />} onClick={() => sharePlan(exp.title, shareUrl, (t) => toast.show(t))}>
-          Invitar a mi parche
+        <Button variant="secondary" small icon={<Share2 size={18} aria-hidden />} onClick={() => sharePlan(exp.title, shareUrl, (t) => toast.show(t))}>
+          Invitar
         </Button>
-        <ButtonLink to="/mis-planes" variant="ghost">
+        <ButtonLink to="/mis-planes" variant="dark" small>
           Ver mis planes
         </ButtonLink>
       </div>
-      {booking.status === "confirmada" && <p className={styles.fine}>Si no puedes ir, cancela gratis desde Mis planes hasta 24 horas antes.</p>}
     </main>
   );
 }

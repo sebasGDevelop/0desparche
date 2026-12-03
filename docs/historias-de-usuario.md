@@ -94,5 +94,7 @@ También quedaron estas, que salen de la descripción del negocio y del Data Str
 - El aliado marca "No llegó": el cliente pierde 20 puntos y con 3 inasistencias ya no cancela gratis.
 - La recomendación aprende de lo que reservas y de los planes que abres.
 - Comparar dos planes lado a lado desde el detalle del plan.
+- Dividir la cuenta del grupo desde Mis planes y mandarla por WhatsApp.
+- Ordenar por "Cerca de mí" (la ubicación no se guarda) y filtrar por clima: bajo techo o al aire libre.
 - A5 y A6: el aliado crea y edita sus planes (cupos, horarios, precio y promos) desde su panel.
 - El equipo de 0desparche revisa el catálogo en `#/admin`: publica los planes nuevos y oculta los que no cumplen.

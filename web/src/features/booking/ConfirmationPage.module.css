@@ -190,3 +190,13 @@
     opacity: 0;
   }
 }
+
+.until {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 3px 10px;
+  border-radius: var(--r-pill);
+  background: var(--yellow);
+  font-weight: 800;
+  font-size: 0.875rem;
+}

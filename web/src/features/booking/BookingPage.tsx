@@ -6,7 +6,7 @@ import { keys, useAvailability, usePlan, useRewards } from "@/app/queries";
 import { useSession } from "@/app/session";
 import { useToast } from "@/app/toast";
 import { api, ApiError } from "@/data";
-import { addDays, today, weekday } from "@/domain/clock";
+import { addDays, startsInHours, today, weekday } from "@/domain/clock";
 import { dayChip, dayLabel, peopleLabel, price, timeLabel } from "@/domain/format";
 import { Button } from "@/ui/Button";
 import { Cover } from "@/ui/Cover";
@@ -32,7 +32,7 @@ export function BookingPage() {
   const [formError, setFormError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (plan && !day && openDays.length) setDay(openDays[0]);
+    if (plan && !day && openDays.length) setDay(openDays.find((d) => d !== today() || plan.times.some((t) => startsInHours(d, t) > 0.5)) ?? openDays[0]);
     if (plan) setPeople((p) => Math.min(Math.max(p, plan.min_people), plan.max_people));
   }, [plan, openDays, day]);
 
@@ -240,7 +240,7 @@ export function BookingPage() {
             <Button block onClick={submit} loading={book.isPending} className={styles.confirm}>
               Confirmar reserva
             </Button>
-            <p className={styles.fine}>Cancela gratis hasta {plan.cancel_hours} horas antes. No cobramos nada por la app.</p>
+            <p className={styles.fine}>Cancelas gratis hasta {plan.cancel_hours} h antes</p>
           </div>
         </aside>
       </div>
