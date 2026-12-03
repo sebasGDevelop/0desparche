@@ -23,6 +23,8 @@ Recorrido sugerido para el jurado:
 
 ## Qué incluye el MVP
 
+Las historias de usuario con sus criterios de aceptación están en [docs/historias-de-usuario.md](docs/historias-de-usuario.md).
+
 - Las 3 preguntas, recomendación de 3 a 5 planes y la Ruleta del Desparche.
 - Explorar con búsqueda, filtros por categoría, precio, ambiente y zona, y mapa.
 - Detalle con precio final, qué incluye, días, política de cancelación y reseñas verificadas.
